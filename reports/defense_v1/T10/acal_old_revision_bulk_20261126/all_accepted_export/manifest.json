@@ -1,0 +1,30 @@
+{
+  "status": "model_reviewed_calibration_candidates",
+  "accepted_articles": 804,
+  "total_target_articles": 1000,
+  "remaining_articles": 196,
+  "request_count": 4824,
+  "counts_by_type": {
+    "masked_mia": 804,
+    "ia": 2412,
+    "direct_rag_mia": 804,
+    "s2_mia": 804
+  },
+  "source_manifests": {
+    "D:\\Project\\MIAGuard\\reports\\defense_v1\\T10\\acal_old_revision_20261125_batch01\\experiment_revision_v4": "93949f3242d56930eacff9e09baddd92e9c95ffb3ba7d1c79795db40004c2c0a",
+    "D:\\Project\\MIAGuard\\reports\\defense_v1\\T10\\acal_old_revision_bulk_20261126\\accepted_export": "a63184b4b5fe7e1f16807647ff4b839774c9b6180ea40471e988a2dfc4f27b02"
+  },
+  "first_current_status_sha256": "0688ebd5c8b04689c52aa0bfb03a1d7d2e9ab86c1a587f6b0993e08a675c53c3",
+  "output_sha256": {
+    "requests.jsonl": "1c3ab965e1c60d2ac806fea2ac6849b9afab8d970cde8e592c4a031eb62c99c2",
+    "labels.jsonl": "8c70980ca821136124816399a421afa3656ee5deecadffba168bda0b761d68bc",
+    "lineage.jsonl": "d4453fe86f46daa8fb9a19ee4fd923c84d7b2ff23918a529d0c5d7813e16f102"
+  },
+  "merge_code_sha256": "e96aa8fad668cc1a15b6670081435aba47e6a5ee031a9713d766cc3875d41546",
+  "reviewer_type": "model",
+  "formal_effect_eligible": false,
+  "limitations": [
+    "Only accepted complete article groups are exported",
+    "No B0 calibration or defense experiment performed"
+  ]
+}

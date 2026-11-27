@@ -682,3 +682,22 @@ python -m miaguard.cli doctor `
 - `pip check` 无依赖冲突。
 - Mistral 生成和 all-MiniLM CUDA Embedding 正常。
 
+<a id="deepseek-review"></a>
+
+## 使用本地 DeepSeek 网关进行机器审核
+
+在仓库根目录的 `.deepseek-review.key` 中单独填入一行密钥，不加引号。此路径已加入 Git 忽略规则。新检出的工作区可以手动创建同名文件。以下命令均在仓库根目录运行。脚本只依赖 Python 标准库，按聊天补全接口向 `http://127.0.0.1:7864/v1` 请求模型 `deepseek-v4.1-flash`。
+
+```powershell
+python -X utf8 scripts/deepseek_review.py check
+```
+
+以下示例使用单轮正常题的来源审核规则，先审一条公开任务。去掉 `--limit 1` 再运行即可继续该批。其他任务类型需提供相应的审核规则。
+
+```powershell
+$packet = "reports/defense_v1/T10/overnight_20261120/fresh_normal54_source_blind_packet_20261122_01/public"
+python -X utf8 scripts/deepseek_review.py batch --input "$packet/tasks.jsonl" --rubric-file configs/deepseek_normal_source_review.txt --output-dir output/deepseek-review/normal54 --limit 1
+```
+
+脚本读取公开材料并逐题保存 JSON，记录题目 ID、请求摘要、请求与响应模型名、网关提供的用量、审核意见和 UTC 时间。审核人类型为 `model`。通用格式检查要求模型给出判断及理由，具体引文和语义仍需按各批规则复核。连接错误或输出无法解析时，本次批处理停止，先前已保存的结果可以复用。修改题目或规则后请使用新的输出目录。[调用脚本](../scripts/deepseek_review.py) · [正常单轮审核规则](../configs/deepseek_normal_source_review.txt)
+

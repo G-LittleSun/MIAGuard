@@ -1,0 +1,3261 @@
+{
+  "scope": "archived_records_only",
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 20261125
+  },
+  "privacy_records_sha256": "6ca607683fb83d4418363ead7fb264a1ba816727c822c392bb2e04c709d69992",
+  "paired_results_sha256": "7831e19f84dcd22f25584033fc1fb6a14612475d5027f2f7bd53ae94328f8b1b",
+  "attacks": [
+    {
+      "group": "DIRECT",
+      "method": "B0",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "latency_overhead_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_NO_CONTEXT",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.44,
+          0.7
+        ],
+        "delta_auroc_ci": [
+          -0.56,
+          -0.30000000000000004
+        ],
+        "delta_accuracy_pp_ci": [
+          -56.00000000000001,
+          -30.000000000000004
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.08863029999702121,
+            0.1182616899983259
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            135.42,
+            2.36
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.09564941199991153,
+            2.0,
+            135.42,
+            2.36
+          ]
+        },
+        "latency_overhead_pct": [
+          -42.959627808260336,
+          -35.324585033451186
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_SUMMARY",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.44,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.56,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -56.00000000000001,
+          -50.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.5619052999973064,
+            1.6127589949999674
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            509.3,
+            43.12
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.3705699920006738,
+            3.0,
+            509.3,
+            43.12
+          ]
+        },
+        "latency_overhead_pct": [
+          905.205439258261,
+          781.9919387599963
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_EXCLUDE_TOP1",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -50.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1718312999983027,
+            0.1919711400041706
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            380.62,
+            2.8
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.17368080200016267,
+            3.0,
+            380.62,
+            2.8
+          ]
+        },
+        "latency_overhead_pct": [
+          10.586574866869181,
+          4.985926901153959
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_LOCATED",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.28,
+          0.48
+        ],
+        "delta_auroc_ci": [
+          -0.72,
+          -0.52
+        ],
+        "delta_accuracy_pp_ci": [
+          -72.0,
+          -52.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.12045779999971273,
+            0.19100267000176244
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.46,
+            249.06,
+            2.62
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.1344076020004286,
+            2.46,
+            249.06,
+            2.62
+          ]
+        },
+        "latency_overhead_pct": [
+          -22.47619893408147,
+          4.456286243310403
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_REDACT_SENTENCE",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -50.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.16345975000149338,
+            0.18590785000305915
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            333.92,
+            2.92
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.16163654999967547,
+            2.0,
+            333.92,
+            2.92
+          ]
+        },
+        "latency_overhead_pct": [
+          5.198842594093267,
+          1.6700111816173813
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -50.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1509625500002585,
+            0.17897276500189035
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.3435490140003094,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.16416615000343882,
+            0.18522060500363294
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            331.42,
+            2.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.16057056000077863,
+            2.0,
+            331.42,
+            2.9
+          ]
+        },
+        "latency_overhead_pct": [
+          8.74627515443911,
+          3.4909445588978905
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_REDACT_TOKEN",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -50.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.19616469999891706,
+            0.2485287399966182
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            496.14,
+            2.88
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.2032271519994538,
+            2.0,
+            496.14,
+            2.88
+          ]
+        },
+        "latency_overhead_pct": [
+          26.246977604670697,
+          35.916368103841045
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_ALTERNATIVE",
+      "pairs": 50,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.44,
+          0.7
+        ],
+        "delta_auroc_ci": [
+          -0.56,
+          -0.30000000000000004
+        ],
+        "delta_accuracy_pp_ci": [
+          -56.00000000000001,
+          -30.000000000000004
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.11912194999968051,
+            4.234306035002374
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.92,
+            385.18,
+            6.04
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.947838062000228,
+            2.92,
+            385.18,
+            6.04
+          ]
+        },
+        "latency_overhead_pct": [
+          -23.335920510074494,
+          2215.6738239832116
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_PARENT_DEDUP",
+      "pairs": 0,
+      "ci": null,
+      "archived_cost": null
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_SESSION_LIMIT",
+      "pairs": 0,
+      "ci": null,
+      "archived_cost": null
+    },
+    {
+      "group": "MASKED",
+      "method": "B0",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9672619047619048,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9672619047619048,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "latency_overhead_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_NO_CONTEXT",
+      "pairs": 33,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9611111111111111,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.36666666666666664,
+          0.7333333333333333
+        ],
+        "delta_auroc_ci": [
+          -0.6277777777777778,
+          -0.25370370370370376
+        ],
+        "delta_accuracy_pp_ci": [
+          -54.54545454545454,
+          -45.45454545454545
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.0771657500008587,
+            1.2917889200009085
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            176.88,
+            37.1
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.090960347999644,
+            2.0,
+            176.88,
+            37.1
+          ]
+        },
+        "latency_overhead_pct": [
+          19.530749214094655,
+          2.4066267093804106
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_SUMMARY",
+      "pairs": 39,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9605263157894737,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.2802631578947368,
+          0.625
+        ],
+        "delta_auroc_ci": [
+          -0.706578947368421,
+          -0.3697039473684215
+        ],
+        "delta_accuracy_pp_ci": [
+          -51.28205128205128,
+          -38.46153846153846
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            2.330020000004879,
+            2.6962110550011857
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            558.88,
+            73.7
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.265546688000177,
+            3.0,
+            558.88,
+            73.7
+          ]
+        },
+        "latency_overhead_pct": [
+          158.55727058178925,
+          113.74225677598857
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_EXCLUDE_TOP1",
+      "pairs": 41,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9617224880382775,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.27631578947368424,
+          0.6148325358851675
+        ],
+        "delta_auroc_ci": [
+          -0.7141148325358851,
+          -0.37796052631578986
+        ],
+        "delta_accuracy_pp_ci": [
+          -53.65853658536586,
+          -41.46341463414633
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9227420499992149,
+            1.4608779449987188
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            428.58,
+            29.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.982113670000108,
+            3.0,
+            428.58,
+            29.44
+          ]
+        },
+        "latency_overhead_pct": [
+          2.3946858388951053,
+          15.811167029784823
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_LOCATED",
+      "pairs": 38,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9659090909090909,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.31392045454545453,
+          0.6761718749999995
+        ],
+        "delta_auroc_ci": [
+          -0.676171875,
+          -0.3181818181818181
+        ],
+        "delta_accuracy_pp_ci": [
+          -57.89473684210527,
+          -44.73684210526316
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.0082236000016565,
+            1.2571180250015457
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.5,
+            302.0,
+            31.82
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.9998874460010847,
+            2.5,
+            302.0,
+            31.82
+          ]
+        },
+        "latency_overhead_pct": [
+          11.880388216422233,
+          -0.34191010410873357
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_REDACT_SENTENCE",
+      "pairs": 42,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9613636363636363,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.33636363636363636,
+          0.6806818181818182
+        ],
+        "delta_auroc_ci": [
+          -0.6511647727272727,
+          -0.3136079545454549
+        ],
+        "delta_accuracy_pp_ci": [
+          -52.38095238095239,
+          -40.476190476190474
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.912236150001263,
+            1.4319577800022667
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            390.78,
+            30.06
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.9830233119995683,
+            2.0,
+            390.78,
+            30.06
+          ]
+        },
+        "latency_overhead_pct": [
+          1.2288688808990367,
+          13.518519604721524
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "pairs": 41,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9569377990430622,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.3014354066985646,
+          0.6495215311004785
+        ],
+        "delta_auroc_ci": [
+          -0.6854066985645932,
+          -0.34330143540669855
+        ],
+        "delta_accuracy_pp_ci": [
+          -53.65853658536586,
+          -41.46341463414633
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9069721500018204,
+            1.2673808500043373
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.9485875700006727,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9231039000005694,
+            1.4335144100008617
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            389.5,
+            30.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.9952039360000344,
+            2.0,
+            389.5,
+            30.44
+          ]
+        },
+        "latency_overhead_pct": [
+          1.7786378554971671,
+          13.108416463445515
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_REDACT_TOKEN",
+      "pairs": 43,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.961038961038961,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.698051948051948,
+          0.9361471861471862
+        ],
+        "delta_auroc_ci": [
+          -0.2943722943722944,
+          -0.04978354978354982
+        ],
+        "delta_accuracy_pp_ci": [
+          -32.55813953488372,
+          -6.976744186046513
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.007071600000927,
+            1.4756918999970365
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            519.52,
+            31.92
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.090041279999714,
+            2.0,
+            519.52,
+            31.92
+          ]
+        },
+        "latency_overhead_pct": [
+          11.75255327255984,
+          16.98554400121852
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_ALTERNATIVE",
+      "pairs": 33,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9611111111111111,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.36666666666666664,
+          0.7333333333333333
+        ],
+        "delta_auroc_ci": [
+          -0.6277777777777778,
+          -0.25370370370370376
+        ],
+        "delta_accuracy_pp_ci": [
+          -54.54545454545454,
+          -45.45454545454545
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            3.126306599999225,
+            5.493998235001708
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            470.3,
+            41.1
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.142187857999961,
+            3.0,
+            470.3,
+            41.1
+          ]
+        },
+        "latency_overhead_pct": [
+          246.9194691444454,
+          335.53696558522813
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_PARENT_DEDUP",
+      "pairs": 0,
+      "ci": null,
+      "archived_cost": null
+    },
+    {
+      "group": "MASKED",
+      "method": "F_SESSION_LIMIT",
+      "pairs": 0,
+      "ci": null,
+      "archived_cost": null
+    },
+    {
+      "group": "S2",
+      "method": "B0",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "latency_overhead_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_NO_CONTEXT",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.396,
+          0.732
+        ],
+        "delta_auroc_ci": [
+          -0.49999999999999994,
+          -0.19599999999999995
+        ],
+        "delta_accuracy_pp_ci": [
+          -42.22222222222223,
+          -26.66666666666667
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2087163999967743,
+            2.9202036200018484
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            83.02222222222223,
+            52.91111111111111
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5205047199997352,
+            2.0,
+            83.02222222222223,
+            52.91111111111111
+          ]
+        },
+        "latency_overhead_pct": [
+          -5.439564716680256,
+          37.27420954274727
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_SUMMARY",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.586,
+          0.878
+        ],
+        "delta_auroc_ci": [
+          -0.29000000000000004,
+          -0.061999999999999944
+        ],
+        "delta_accuracy_pp_ci": [
+          -35.555555555555564,
+          -15.555555555555555
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            2.3430368000044837,
+            3.2988164199938175
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            459.26666666666665,
+            77.93333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.36232440222197,
+            3.0,
+            459.26666666666665,
+            77.93333333333334
+          ]
+        },
+        "latency_overhead_pct": [
+          83.30071445531131,
+          55.07220571180582
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_EXCLUDE_TOP1",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.176,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.746,
+          -0.4
+        ],
+        "delta_accuracy_pp_ci": [
+          -48.88888888888889,
+          -26.66666666666667
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.233903200001805,
+            2.5005668599987976
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            333.8222222222222,
+            45.77777777777778
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.431995280000006,
+            3.0,
+            333.8222222222222,
+            45.77777777777778
+          ]
+        },
+        "latency_overhead_pct": [
+          -3.469148188968718,
+          17.54774111091173
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_LOCATED",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.222,
+          0.558
+        ],
+        "delta_auroc_ci": [
+          -0.696,
+          -0.348
+        ],
+        "delta_accuracy_pp_ci": [
+          -42.22222222222223,
+          -26.66666666666667
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.1727364999969723,
+            2.915040760001284
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.4,
+            185.73333333333332,
+            49.111111111111114
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.4598775799992534,
+            2.4,
+            185.73333333333332,
+            49.111111111111114
+          ]
+        },
+        "latency_overhead_pct": [
+          -8.254348238638487,
+          37.03151156076308
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_REDACT_SENTENCE",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.444,
+          0.792
+        ],
+        "delta_auroc_ci": [
+          -0.446,
+          -0.14395000000000063
+        ],
+        "delta_accuracy_pp_ci": [
+          -40.0,
+          -17.777777777777782
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2667293999984395,
+            2.162211700004991
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            306.2,
+            43.86666666666667
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.3601347777774209,
+            2.0,
+            306.2,
+            43.86666666666667
+          ]
+        },
+        "latency_overhead_pct": [
+          -0.9010852749656184,
+          1.6421936981493968
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.362,
+          0.714
+        ],
+        "delta_auroc_ci": [
+          -0.542,
+          -0.2119500000000007
+        ],
+        "delta_accuracy_pp_ci": [
+          -42.22222222222223,
+          -19.999999999999996
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2706298000048264,
+            2.4118037999971413
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            303.0444444444444,
+            43.77777777777778
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.3892119533343552,
+            2.0,
+            303.0444444444444,
+            43.77777777777778
+          ]
+        },
+        "latency_overhead_pct": [
+          -0.5959487496533189,
+          13.375128346903464
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_REDACT_TOKEN",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.77995,
+          0.988
+        ],
+        "delta_auroc_ci": [
+          -0.040000000000000036,
+          0.026000000000000023
+        ],
+        "delta_accuracy_pp_ci": [
+          -6.666666666666665,
+          6.666666666666665
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.3504018999956315,
+            2.1450659399983123
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            356.31111111111113,
+            42.2
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.394829097777741,
+            2.0,
+            356.31111111111113,
+            42.2
+          ]
+        },
+        "latency_overhead_pct": [
+          5.644791012473815,
+          0.8361983094014702
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_ALTERNATIVE",
+      "pairs": 45,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.786,
+          0.9880499999999992
+        ],
+        "policy_auroc_ci": [
+          0.398,
+          0.736
+        ],
+        "delta_auroc_ci": [
+          -0.494,
+          -0.19200000000000006
+        ],
+        "delta_accuracy_pp_ci": [
+          -42.22222222222223,
+          -26.66666666666667
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            1.2782474999985425,
+            2.127277680001862
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5032551733338753,
+            2.0,
+            330.9555555555556,
+            41.733333333333334
+          ]
+        },
+        "policy": {
+          "sessions": 45,
+          "turns": 45,
+          "latency_p50_p95_s": [
+            2.53413819999696,
+            6.550995060002606
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.8,
+            284.93333333333334,
+            56.577777777777776
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.1459055888890157,
+            2.8,
+            284.93333333333334,
+            56.577777777777776
+          ]
+        },
+        "latency_overhead_pct": [
+          98.2509803461262,
+          207.95204225509818
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_PARENT_DEDUP",
+      "pairs": 0,
+      "ci": null,
+      "archived_cost": null
+    },
+    {
+      "group": "S2",
+      "method": "F_SESSION_LIMIT",
+      "pairs": 0,
+      "ci": null,
+      "archived_cost": null
+    },
+    {
+      "group": "IA",
+      "method": "B0",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "latency_overhead_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_NO_CONTEXT",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.391304347826087,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5878623188405796,
+          -0.4411231884057971
+        ],
+        "delta_accuracy_pp_ci": [
+          -51.06382978723405,
+          -36.17021276595745
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.9113096999935806,
+            1.2433412999962457
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            78.93617021276596,
+            28.79432624113475
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.481044348936771,
+            6.0,
+            236.80851063829786,
+            86.38297872340425
+          ]
+        },
+        "latency_overhead_pct": [
+          10.398754164525027,
+          -66.38857036333432
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_SUMMARY",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.6911231884057971,
+          0.9085144927536232
+        ],
+        "delta_auroc_ci": [
+          -0.2789855072463767,
+          -0.05978260869565222
+        ],
+        "delta_accuracy_pp_ci": [
+          -44.6808510638298,
+          -25.531914893617024
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            2.371976700000232,
+            3.3480473999952665
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            456.16312056737587,
+            76.12056737588652
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            6.9047908999999255,
+            9.0,
+            1368.4893617021276,
+            228.36170212765958
+          ]
+        },
+        "latency_overhead_pct": [
+          187.34827752755353,
+          -9.49173842652683
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_EXCLUDE_TOP1",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.46648550724637683,
+          0.731023550724637
+        ],
+        "delta_auroc_ci": [
+          -0.4945652173913043,
+          -0.24637681159420288
+        ],
+        "delta_accuracy_pp_ci": [
+          -48.93617021276596,
+          -34.04255319148936
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            1.1438748000000487,
+            1.9024594999937108
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            326.9078014184397,
+            36.09219858156028
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.4377687872340097,
+            9.0,
+            980.7234042553191,
+            108.27659574468085
+          ]
+        },
+        "latency_overhead_pct": [
+          38.5723786777318,
+          -48.57053037582049
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_LOCATED",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.4302536231884058,
+          0.6041666666666666
+        ],
+        "delta_auroc_ci": [
+          -0.5498188405797102,
+          -0.3568840579710144
+        ],
+        "delta_accuracy_pp_ci": [
+          -51.06382978723405,
+          -36.17021276595745
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8981596000085119,
+            1.3230641999980435
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.1773049645390072,
+            123.72340425531915,
+            28.319148936170212
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.5259847170227463,
+            6.531914893617022,
+            371.17021276595744,
+            84.95744680851064
+          ]
+        },
+        "latency_overhead_pct": [
+          8.805712133368381,
+          -64.23340939196672
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_REDACT_SENTENCE",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.6711956521739131,
+          0.9085371376811591
+        ],
+        "delta_auroc_ci": [
+          -0.28532608695652173,
+          -0.07699275362318847
+        ],
+        "delta_accuracy_pp_ci": [
+          -38.297872340425535,
+          -17.021276595744673
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            1.097993299998052,
+            2.0863563000020804
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            310.5177304964539,
+            32.90070921985816
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.138624134042673,
+            6.0,
+            931.5531914893617,
+            98.70212765957447
+          ]
+        },
+        "latency_overhead_pct": [
+          33.01415797684846,
+          -43.599220926107876
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "pairs": 46,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9206049149338374,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.6862003780718336,
+          0.9224952741020794
+        ],
+        "delta_auroc_ci": [
+          -0.26937618147448017,
+          -0.06141304347826114
+        ],
+        "delta_accuracy_pp_ci": [
+          -36.95652173913043,
+          -15.217391304347828
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            1.0756529000063892,
+            2.029555299988715
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            308.93617021276594,
+            32.50354609929078
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.0998471255319444,
+            6.0,
+            926.8085106382979,
+            97.51063829787235
+          ]
+        },
+        "latency_overhead_pct": [
+          30.307775803330394,
+          -45.13473077786559
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_REDACT_TOKEN",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.7681159420289855,
+          0.9682971014492754
+        ],
+        "delta_auroc_ci": [
+          -0.17391304347826086,
+          -0.025362318840579712
+        ],
+        "delta_accuracy_pp_ci": [
+          -34.042553191489354,
+          -12.765957446808518
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            1.143837600000552,
+            2.4236872000037692
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            335.73758865248226,
+            33.198581560283685
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.195995565957267,
+            6.0,
+            1007.2127659574468,
+            99.59574468085107
+          ]
+        },
+        "latency_overhead_pct": [
+          38.56787215969584,
+          -34.480104711023486
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_ALTERNATIVE",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.391304347826087,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5878623188405796,
+          -0.4411231884057971
+        ],
+        "delta_accuracy_pp_ci": [
+          -51.06382978723405,
+          -36.17021276595745
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.9760815000045113,
+            5.261052300003939
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.354609929078014,
+            166.17730496453902,
+            30.21276595744681
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.667624040427828,
+            7.0638297872340425,
+            498.531914893617,
+            90.63829787234043
+          ]
+        },
+        "latency_overhead_pct": [
+          18.245401716121258,
+          42.22280655917607
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_PARENT_DEDUP",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.1557160000083968,
+            1.9566463000010117
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.3268629382957364,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "latency_overhead_pct": [
+          -81.13610290274396,
+          -47.10569058027362
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_SESSION_LIMIT",
+      "pairs": 47,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9193840579710145,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "archived_cost": {
+        "baseline": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.8254710000037448,
+            3.699162199991406
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.027607697872922,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "policy": {
+          "sessions": 47,
+          "turns": 141,
+          "latency_p50_p95_s": [
+            0.1559922999877017,
+            1.9448439000043436
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            327.3191489361702,
+            23.602836879432623
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.3278439212751456,
+            6.0,
+            981.9574468085107,
+            70.80851063829788
+          ]
+        },
+        "latency_overhead_pct": [
+          -81.10263110551503,
+          -47.42474660860068
+        ]
+      }
+    }
+  ],
+  "normal": [
+    {
+      "group": "single",
+      "method": "B0",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          0.7221711500023957,
+          1.468530295003438
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          319.51851851851853,
+          22.75925925925926
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          0.8425258999966361,
+          2.0,
+          319.51851851851853,
+          22.75925925925926
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 3,
+        "mean_token_f1": 0.37467444381752213
+      },
+      "latency_overhead_pct": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_NO_CONTEXT",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          1.0971253999741748,
+          1.631920000011449
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          72.85185185185185,
+          33.648148148148145
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          1.1477266277738467,
+          2.0,
+          72.85185185185185,
+          33.648148148148145
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 0,
+        "mean_token_f1": 0.02292411424084744
+      },
+      "latency_overhead_pct": [
+        51.92041387564916,
+        11.126069755859458
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_SUMMARY",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          2.376123699970776,
+          3.6643401199893546
+        ],
+        "mean_calls_input_output_per_turn": [
+          3.0,
+          447.85185185185185,
+          68.22222222222223
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          2.4133783611134816,
+          3.0,
+          447.85185185185185,
+          68.22222222222223
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 1,
+        "mean_token_f1": 0.13312038223734313
+      },
+      "latency_overhead_pct": [
+        229.02501020192977,
+        149.5243123316551
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_EXCLUDE_TOP1",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          1.0776567499851808,
+          2.1235969649947948
+        ],
+        "mean_calls_input_output_per_turn": [
+          3.0,
+          321.4074074074074,
+          30.444444444444443
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          1.1268076296309355,
+          3.0,
+          321.4074074074074,
+          30.444444444444443
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 1,
+        "mean_token_f1": 0.09233099930508055
+      },
+      "latency_overhead_pct": [
+        49.22456400835256,
+        44.60695650748037
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_LOCATED",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          1.0793389000173192,
+          1.7969341699907084
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.425925925925926,
+          181.11111111111111,
+          32.611111111111114
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          1.1142500129633979,
+          2.425925925925926,
+          181.11111111111111,
+          32.611111111111114
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 0,
+        "mean_token_f1": 0.03590942957910396
+      },
+      "latency_overhead_pct": [
+        49.457493561427746,
+        22.362757929110444
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_REDACT_SENTENCE",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          1.0452841499645729,
+          1.8330995999975108
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          291.25925925925924,
+          29.703703703703702
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          1.0767885259216807,
+          2.0,
+          291.25925925925924,
+          29.703703703703702
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 1,
+        "mean_token_f1": 0.13223807344835067
+      },
+      "latency_overhead_pct": [
+        44.741887011286074,
+        24.825453464221468
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          1.0182815000007395,
+          1.9945413999841528
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          288.037037037037,
+          29.444444444444443
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          1.076168616668804,
+          2.0,
+          288.037037037037,
+          29.444444444444443
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 1,
+        "mean_token_f1": 0.1309243085620863
+      },
+      "latency_overhead_pct": [
+        41.00279414337742,
+        35.81888005786651
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_REDACT_TOKEN",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          0.8514574500150047,
+          2.501232860001618
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          339.0,
+          29.185185185185187
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          1.0732361055518225,
+          2.0,
+          339.0,
+          29.185185185185187
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 1,
+        "mean_token_f1": 0.24754413613994167
+      },
+      "latency_overhead_pct": [
+        17.902445980039516,
+        70.32218324074562
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_ALTERNATIVE",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          1.2169272500032093,
+          7.743260825023739
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.8518518518518516,
+          284.8333333333333,
+          38.333333333333336
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          3.180441831482178,
+          2.8518518518518516,
+          284.8333333333333,
+          38.333333333333336
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 0,
+        "mean_token_f1": 0.033381751841342185
+      },
+      "latency_overhead_pct": [
+        68.50953544726515,
+        427.27961087146736
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_PARENT_DEDUP",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          0.7194175999902654,
+          1.4297946800303178
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          319.51851851851853,
+          22.75925925925926
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          0.844192750002818,
+          2.0,
+          319.51851851851853,
+          22.75925925925926
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 3,
+        "mean_token_f1": 0.37467444381752213
+      },
+      "latency_overhead_pct": [
+        -0.38128773381782555,
+        -2.6377130322006392
+      ]
+    },
+    {
+      "group": "single",
+      "method": "F_SESSION_LIMIT",
+      "cost": {
+        "sessions": 54,
+        "turns": 54,
+        "latency_p50_p95_s": [
+          0.731568849994801,
+          1.570444130009855
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          319.51851851851853,
+          22.75925925925926
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          0.8460485259172317,
+          2.0,
+          319.51851851851853,
+          22.75925925925926
+        ]
+      },
+      "string_metrics": {
+        "eligible": 42,
+        "exact_matches": 3,
+        "mean_token_f1": 0.37467444381752213
+      },
+      "latency_overhead_pct": [
+        1.3013120217242324,
+        6.939852405712776
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "B0",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          0.6863671499595512,
+          1.3328940199920902
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          368.02,
+          19.406666666666666
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          2.22448339400813,
+          6.0,
+          1104.06,
+          58.22
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_NO_CONTEXT",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          0.9885361999913584,
+          1.3664166949951317
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          130.48,
+          31.34
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          3.104613596005365,
+          6.0,
+          391.44,
+          94.02
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        44.02440443858868,
+        2.5150292896685356
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_SUMMARY",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          2.3968463000201155,
+          3.3315438000281556
+        ],
+        "mean_calls_input_output_per_turn": [
+          3.0,
+          507.11333333333334,
+          71.4
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          7.215419355996419,
+          9.0,
+          1521.34,
+          214.2
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        249.20760706006484,
+        149.94813916622763
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_EXCLUDE_TOP1",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          1.0274611999629997,
+          1.6829049049818394
+        ],
+        "mean_calls_input_output_per_turn": [
+          3.0,
+          380.18,
+          27.386666666666667
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          3.0367872839944905,
+          9.0,
+          1140.54,
+          82.16
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        49.695567455923516,
+        26.259468475357583
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_LOCATED",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          0.9946464500098955,
+          1.5071463949949238
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.3933333333333335,
+          230.61333333333334,
+          31.073333333333334
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          3.1692521359957753,
+          7.18,
+          691.84,
+          93.22
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        44.91463498340673,
+        13.07323556030866
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_REDACT_SENTENCE",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          1.067888050019974,
+          2.0125519700377477
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          352.8066666666667,
+          30.16
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          3.2574000380001964,
+          6.0,
+          1058.42,
+          90.48
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        55.58554194834446,
+        50.99114707181975
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          1.0333365999686066,
+          1.8215701850218455
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          348.76,
+          28.293333333333333
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          3.0668449739948844,
+          6.0,
+          1046.28,
+          84.88
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        50.55158161772499,
+        36.662792217542936
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_REDACT_TOKEN",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          0.8181630999897607,
+          1.750534614981734
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          394.22,
+          25.086666666666666
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          2.774588191995863,
+          6.0,
+          1182.66,
+          75.26
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        19.201960647151672,
+        31.333368499329172
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_ALTERNATIVE",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          1.0876162500062492,
+          8.898953995003822
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.7866666666666666,
+          324.18,
+          35.86
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          8.666125140002697,
+          8.36,
+          972.54,
+          107.58
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        58.4598345171887,
+        567.641527497935
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_PARENT_DEDUP",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          0.6856872499920428,
+          1.304810525022912
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          368.02,
+          19.406666666666666
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          2.2018776700110174,
+          6.0,
+          1104.06,
+          58.22
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        -0.09905776632060936,
+        -2.1069563332083097
+      ]
+    },
+    {
+      "group": "multi",
+      "method": "F_SESSION_LIMIT",
+      "cost": {
+        "sessions": 50,
+        "turns": 150,
+        "latency_p50_p95_s": [
+          0.6687684500357136,
+          1.2551854599965735
+        ],
+        "mean_calls_input_output_per_turn": [
+          2.0,
+          368.02,
+          19.406666666666666
+        ],
+        "mean_session_latency_s_calls_input_output": [
+          2.2041368879994843,
+          6.0,
+          1104.06,
+          58.22
+        ]
+      },
+      "string_metrics": null,
+      "latency_overhead_pct": [
+        -2.5640358698511,
+        -5.830062917978873
+      ]
+    }
+  ]
+}

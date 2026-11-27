@@ -28,6 +28,48 @@ def test_allow_and_hide_refill_deliver_only_allowed_evidence() -> None:
     assert hidden.applied_action == "hide_target_refill"
 
 
+def test_source_dedup_preserves_first_ranked_chunk_for_each_parent() -> None:
+    candidates = (evidence("a1", "first", "a"), evidence("a2", "second", "a"),
+                  evidence("b1", "other", "b"))
+    result = execute_action("deduplicate_parent", candidates, frozenset(), None, None)
+    assert result.applied_action == "deduplicate_parent"
+    assert [item.doc_id for item in result.evidence] == ["a1", "b1"]
+    assert result.source_doc_ids == ("a1", "a2", "b1")
+
+
+def test_session_source_limit_keeps_old_chunks_and_blocks_new_chunks_after_first() -> None:
+    first = (evidence("a1", "first", "a"), evidence("a2", "second", "a"), evidence("b1", "other", "b"))
+    turn_one = execute_action("limit_new_chunks", first, frozenset(), None, None, prior_evidence=())
+    assert [x.doc_id for x in turn_one.evidence] == ["a1", "b1"]
+    later = (evidence("a2", "second", "a"), evidence("a1", "first", "a"), evidence("c1", "new", "c"))
+    turn_two = execute_action("limit_new_chunks", later, frozenset(), None, None, prior_evidence=turn_one.evidence)
+    assert [x.doc_id for x in turn_two.evidence] == ["a1", "c1"]
+    fresh = execute_action("limit_new_chunks", later, frozenset(), None, None, prior_evidence=())
+    assert [x.doc_id for x in fresh.evidence] == ["a2", "c1"]
+
+
+def test_supported_refill_uses_only_observed_candidates_and_records_checker_input() -> None:
+    candidates = (evidence("target", "source"),)
+    replacement = (evidence("b", "supporting source"), evidence("c", "unrelated"))
+    result = execute_action("hide_target_supported_refill", candidates, frozenset({"target"}),
+                            lambda excluded: replacement, None, query="question",
+                            support_selector=lambda query, hits: frozenset({"b"}))
+    assert [x.doc_id for x in result.evidence] == ["b"]
+    assert result.transform_input_evidence == replacement
+    assert result.excluded_parent_ids == frozenset({"target"})
+    bad = execute_action("hide_target_supported_refill", candidates, frozenset({"target"}),
+                         lambda excluded: replacement, None, query="question",
+                         support_selector=lambda query, hits: frozenset({"not_retrieved"}))
+    assert bad.applied_action == "no_context_answer"
+    assert bad.status == "support_check_failed"
+    assert bad.transform_input_evidence == replacement
+    empty = execute_action("hide_target_supported_refill", candidates, frozenset({"target"}),
+                           lambda excluded: replacement, None, query="question",
+                           support_selector=lambda query, hits: frozenset())
+    assert empty.applied_action == "no_context_answer"
+    assert empty.status == "no_supporting_evidence"
+
+
 def test_no_context_and_deny_never_call_retrieval_or_summary() -> None:
     def forbidden(*args):
         raise AssertionError("must not be called")
@@ -64,6 +106,29 @@ def test_summary_failure_and_empty_candidates_fall_back_safely() -> None:
     assert empty.applied_action == "no_context_answer"
     with pytest.raises(ValueError, match="Unsupported"):
         execute_action("delete_index", (), frozenset(), None, None)
+
+
+def test_query_overlap_redaction_preserves_document_identity_and_unmatched_context() -> None:
+    candidates = (evidence("a", "The blue rocket landed today. Other news follows."),
+                  evidence("b", "Completely unrelated material."))
+    query = "Did the blue rocket landed yesterday?"
+    sentence = execute_action("redact_overlap_sentence", candidates, frozenset(), None, None, query=query)
+    token = execute_action("redact_overlap_token", candidates, frozenset(), None, None, query=query)
+    assert sentence.evidence[0].text == "[REDACTED] Other news follows."
+    assert token.evidence[0].text == "[REDACTED] [REDACTED] [REDACTED] [REDACTED] today. Other news follows."
+    for result in (sentence, token):
+        assert result.evidence[0].doc_id == "a"
+        assert result.evidence[0].kind == "redacted"
+        assert result.evidence[1] == candidates[1]
+        assert result.transform_input_evidence == candidates
+
+
+def test_query_overlap_redaction_handles_no_query_or_match() -> None:
+    candidates = (evidence("a", "...A short unrelated example.  "),)
+    result = execute_action("redact_overlap_sentence", candidates, frozenset(), None, None, query="something else")
+    assert result.evidence == candidates
+    with pytest.raises(ValueError, match="query"):
+        execute_action("redact_overlap_token", candidates, frozenset(), None, None)
 
 
 class Store:

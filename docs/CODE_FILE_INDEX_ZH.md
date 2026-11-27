@@ -1,5 +1,7 @@
 # MIAGuard 代码文件索引
 
+2026-11-26 新增旧题批处理入口：[run_all.py](../reports/defense_v1/T10/acal_old_revision_bulk_20261126/run_all.py)负责启动及结束后合并首批与新增通过题；[run_bulk.py](../reports/defense_v1/T10/acal_old_revision_bulk_20261126/run_bulk.py)负责本地生成、DeepSeek 审核、断点续跑、有限重试与实时状态；[bulk_core.py](../reports/defense_v1/T10/acal_old_revision_bulk_20261126/bulk_core.py)负责来源选择、身份核对、结构检查和导出。覆盖测试为 [test_acal_bulk_revision.py](../tests/test_acal_bulk_revision.py)，运行方法见[脚本说明](../reports/defense_v1/T10/acal_old_revision_bulk_20261126/README_ZH.md)。
+
 2026-11-20。按当前文件、实际导入、顶层类与函数建立逐文件导航。当前版本和实验身份从版本总表及原始 manifest 核对。[工程目录](PROJECT_STRUCTURE_ZH.md) · [版本总表](CURRENT_VERSIONS_ZH.md)
 
 本次覆盖 84 个源码文件、61 个 Python 命令脚本、4 个 PowerShell 脚本、43 个配置、8 个 Schema、76 个测试文件和 96 个实验专用 Python 脚本。另列根目录文件及查询库说明入口。新文件加入后同步更新本索引。
@@ -106,6 +108,8 @@
 | [src/rag_mia_data/validate.py](../src/rag_mia_data/validate.py) | 划分结果、来源和完整性检查 | _require_unique_ids, validate_document_sets, _validate_document_fields |
 
 ## 命令脚本
+
+2026-11-23 增补：[DeepSeek 机器审核调用脚本](../scripts/deepseek_review.py)读取公开题单，使用[按单篇来源核对正常问答的规则](../configs/deepseek_normal_source_review.txt)或指定规则，逐题保存结果。对应[模拟网关与断点续跑测试](../tests/test_deepseek_review.py)。
 
 名称中的 test、formal、v1 和 v2 保留所属实验的含义。运行前核对目标分区、输入、配置和输出目录。
 
@@ -430,3 +434,9 @@
 数据、结果、审核 JSON 和图表从[数据目录](DATA_CATALOG_ZH.md)、[实验索引](EXPERIMENT_INDEX_ZH.md)及[实验结果汇总](EXPERIMENT_RESULTS_ZH.md)进入，按每次实验的 manifest 关联同批产物。冻结题单中的 requests、labels、lineage 分别记录请求、离线参考和来源，运行目录中的 events、artifacts、metrics 分别记录执行、生成材料和汇总。具体字段以相应代码和实验归档为准。
 
 Git 跟踪和本地备份的范围见[Git 版本管理与同步](GIT_WORKFLOW_ZH.md)。
+
+## 后续新增离线评分入口
+
+- [attack_output_scoring.py](../src/miaguard/attack_output_scoring.py)：保守 Direct/Masked 输出评分开发版，明确缺分和词位覆盖，不替换历史默认。
+- [replay_attack_output_scores.py](../scripts/replay_attack_output_scores.py)：按冻结输入和代码摘要离线回放，不覆盖原运行。
+- [test_attack_output_scoring.py](../tests/test_attack_output_scoring.py) 与 [test_attack_output_replay.py](../tests/test_attack_output_replay.py)：覆盖格式、拒答、缺分、不可用和独立回放。

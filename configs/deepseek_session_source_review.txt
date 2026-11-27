@@ -1,0 +1,3 @@
+依据 source 审核 questions 数组中的每个问题，不使用外部知识。每轮独立给出 answerability（yes、no、unknown）、短 answer 或 null、支持或反驳的连续原文 evidence 或 null。不得将文章发稿地推断成事件地点，不得将组织所属推断为个人就读经历。
+检查每个问题是否泄露本轮答案，前一轮问题及其可能的回答是否泄露后一轮答案，问题是否重复同一事实，分别写入 question_leaks_answer、prior_turn_leakage、redundancy，值为 yes、no 或 unknown，给出理由。
+返回 turns 数组，每轮包含 question、answerability、answer、evidence；并返回以上跨轮字段和简短 explanation。题目表达清晰且各轮有依据、无明显泄题或重复时 decision=accept，发现明确缺陷时 decision=revise，证据不足时 decision=uncertain。不要把 unknown 当作 no。

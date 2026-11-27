@@ -1,0 +1,22 @@
+{
+  "seed": "acal-old-question-revision-batch01-v1",
+  "selection": "ten per membership label ordered by sha256(seed|doc_id), then combined ordered by same hash",
+  "dataset_sha256": "359ed9f4b375a8a1f5a644f1c6815150f09f6ffdce86c3bc4e3fec3271498f27",
+  "reference_label_sha256": {
+    "fresh_ddev_direct_neutral_v2_20261122_01": "5c42c678675dfd661f6968d3d79c4355a90c4b1cd8dd5b7b0048d9ff2aef2eb4",
+    "fresh_ddev_masked_query_v2_20261122_01": "4316ed46fccf3c75310e1a9b05a6c4d2a24cacf147d41f37c9accba43d6d6708",
+    "fresh_s2_reviewed_v2_20261124_01": "f43703a3c03c67b3963467f2fe8c77472cf111dae87e20bb21da70933e4da1fc",
+    "fresh_ia_reviewed_v1_20261124_01": "c34da33d2364b33aee66ad774f6ddfa9b49295c3e4026f0eb9c6869563206534"
+  },
+  "source_hashes": {
+    "documents.jsonl": "6b97aa1e7c31973011c6062d86d37e8d5d9c03a93b58fe75d8e2b4bae839a9d0",
+    "attack_labels.jsonl": "198d2638667a7a5e6588d7cd1a6e36e145ab9a670cd492fe646b7d96ea09ee25",
+    "attack_requests.jsonl": "44eeea7f71f875e5f73609922ec7d63413f8c8b379b1ea0a45125e590c8c594d"
+  },
+  "documents": 20,
+  "items": 80,
+  "selected_files": {
+    "batch_items.jsonl": "a71251c924d54f3568efd71ad861ee1ba9d6253e594d00fe6a2b4ec016d9b77e",
+    "review_input.jsonl": "d36750c1a1409178dcffb9ae3f670549dcefc0ae2d6f1a397a25e9050f4ee9bc"
+  }
+}

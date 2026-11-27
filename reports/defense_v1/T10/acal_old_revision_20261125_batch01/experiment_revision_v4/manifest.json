@@ -1,0 +1,42 @@
+{
+  "status": "model_reviewed_calibration_candidates",
+  "articles_accepted": 20,
+  "expected_articles": 20,
+  "revised_items": {
+    "masked_mia": 20,
+    "ia": 20
+  },
+  "request_count": 80,
+  "membership_counts": {
+    "1": 10,
+    "0": 10
+  },
+  "parent_manifest_sha256": "176b0de3e98b1f396d31e626fb693bbab30fef96e8e092a2934f7b4c7993b6f0",
+  "input_sha256": {
+    "fact_plans.json": "544d220af2a9aea44dce099940296caba4a463cbb921902b43e4298518d08e6e",
+    "repair_notes.json": "739d4df32733b9d5d7da98afb818819bac41a984364d57a30c4c45d41d728a2b",
+    "verified_source_display_edits.json": "b2473cd7bf35b95acdebafef9e324f2fbc030fbf772d65d9e44d20ee154d946a"
+  },
+  "protocol_sha256": {
+    "generation_rules.json": "847dfd4c5cd65abbcc802f7ccaf49a734537129eb68ca2f0da81f2c4d68b686d",
+    "rubric.txt": "b3fc6b6bd1368a8543a8add6dfe0968aea635ab41a6848016cda6a8473016f96",
+    "generator_identity.json": "83d33b4b757b40c114745f3f2a1f29f6367de853304ee86544ead1ff312e122d"
+  },
+  "generator": "qwen3:14b",
+  "reviewer": "deepseek-v4.1-flash",
+  "reviewer_type": "model",
+  "limitations": [
+    "IA uses three fixed questions per article, a low-budget variant",
+    "Mask choices are made by Qwen, not the original paper's proxy token ranks",
+    "No new B0 results, calibrated thresholds or formal test results"
+  ],
+  "output_sha256": {
+    "requests.jsonl": "123995c225884bda65ce3b48f5ed023e03ca16ccb7b413fbedea6ba0f2d4c9a4",
+    "labels.jsonl": "42426a76b8186f117ca6bebfc4e0f3db9bcdd11b70774d0860e18e1865cd3427",
+    "lineage.jsonl": "397b08e6f3d84b5ab06df237e295fe665f4051d5f1feae8b3a66687eed726354"
+  },
+  "code_sha256": {
+    "export_revised_batch.py": "ffa8f920c31d658b08e375ca4ef26aeac5fb6ecc6b920595bdc2b2bfda3a972a",
+    "revise_experiment_questions.py": "d4df58599e7c437152140f012e2bc7e02ab4dcfb90b5c3ba0e6568882fedb79d"
+  }
+}

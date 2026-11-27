@@ -46,8 +46,8 @@ class Evidence:
             raise ValueError("Evidence document IDs must not be blank")
         if not isfinite(self.score):
             raise ValueError("Evidence score must be finite")
-        if self.kind not in {"raw", "summary"}:
-            raise ValueError("Evidence kind must be raw or summary")
+        if self.kind not in {"raw", "summary", "redacted"}:
+            raise ValueError("Evidence kind must be raw, summary, or redacted")
 
 
 __all__ = ["Evidence", "OnlineRequest", "RiskEstimate"]

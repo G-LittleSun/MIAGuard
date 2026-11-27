@@ -186,6 +186,40 @@ def test_candidate_label_probabilities_uses_one_forward_pass() -> None:
     assert model.calls == 1
 
 
+def test_candidate_label_probabilities_records_opt_in_exact_input_tokens() -> None:
+    tokenizer = _ProbabilityTokenizer()
+    model = _ProbabilityModel()
+    client = object.__new__(ModelClient)
+    client.config = SimpleNamespace(generation_backend="transformers")
+    client._load_generation = lambda model_name: (model, tokenizer)  # type: ignore[method-assign]
+    client.enable_usage_tracking()
+    mark = client.usage_mark()
+    client.candidate_label_probabilities("judge-model", "choose one label", labels=("A", "B", "C"))
+    assert client.usage_since(mark) == [{"operation": "candidate_logprobs", "model": "judge-model",
+                                         "input_tokens": 2, "output_tokens": 0}]
+
+
+def test_generation_records_generated_token_ids_without_changing_response() -> None:
+    tokenizer = _ProbabilityTokenizer()
+    tokenizer.pad_token_id = 0
+    tokenizer.decode = lambda ids, **kwargs: "answer"
+
+    class GenerationModel:
+        config = SimpleNamespace(eos_token_id=9)
+
+        def generate(self, **kwargs):
+            return torch.tensor([[7, 8, 4, 5, 9]])
+
+    client = object.__new__(ModelClient)
+    client.config = SimpleNamespace(generation_backend="transformers")
+    client._load_generation = lambda model_name: (GenerationModel(), tokenizer)  # type: ignore[method-assign]
+    client.enable_usage_tracking()
+    mark = client.usage_mark()
+    assert client.generate("model", "prompt") == "answer"
+    assert client.usage_since(mark) == [{"operation": "generate", "model": "model",
+                                         "input_tokens": 2, "output_tokens": 3}]
+
+
 def test_candidate_label_probabilities_rejects_ollama() -> None:
     client = object.__new__(ModelClient)
     client.config = SimpleNamespace(generation_backend="ollama")

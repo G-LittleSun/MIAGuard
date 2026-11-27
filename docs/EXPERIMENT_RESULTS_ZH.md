@@ -1,6 +1,30 @@
 # MIAGuard 实验结果汇总
 
-更新于 2026-11-18。本页记录当前可查证的实验结果，并链接到详细报告和原始产物。实验阶段、题目分母与限制应随指标一起使用；后续新增结果时，以运行清单和评分记录核对后再更新本页。
+**2026-11-25 23:45 当前 50 题开发对照已补齐。** 589 次新请求全部完成，覆盖 378 个缺项及同批 B0 对照。44 个组合均有 50 个目标记录；2,105 项可评分、95 项缺分，32 个组合完整配对、12 个部分配对，无空组合。固定阈值未变，攻击指标已独立复算；正常问答沿用 2,244 条已完成结果。以[当前实验总表](../reports/defense_v1/T10/full_policy_ddev_20261125/SAME_QUESTIONS_ZH.md)和[核验记录](../reports/defense_v1/T10/full_policy_ddev_20261125/attack_backfill_20261125_01/verification.json)为准，下方为历史批次。
+
+本批固定阈值、攻击指标、正常问答和系统开销集中在[新访问控制策略实验总表](../reports/defense_v1/T10/full_policy_ddev_20261125/SAME_QUESTIONS_ZH.md)。本批补跑与复核继续更新该表。
+
+更新于 2026-11-23。下表汇总新隔离开发索引上的真实模型配对。11 月 18 日的 B0/V2 对照另列于后，两批使用各自的题目、索引和分母。
+
+<a id="ddev-20261123"></a>
+
+## 2026-11-23 开发实验交接
+
+五组主对照共完成 **3,686 次请求**。按运行标签的目标文档 ID 核对，四类攻击的交集与并集都是 50 篇，其中 25 篇在索引内、25 篇在索引外。同一目标跨方法、跨攻击和跨轮次的结果可用于配对分析。正常单轮按不同问题计数。
+
+| 数据组 | 已完成的真实模型配对 | 目前可以从结果中读出什么 |
+|---|---|---|
+| Direct | 50 个目标 × 9 种方法，共 450/450 次 | 可按库内外统计回答 yes、no 及缺分。V2 对 17 个目标拒答，其余 33 个放行。[逐目标结果与运行清单](../reports/defense_v1/T10/overnight_20261120/FRESH_DDEV_DIRECT_V2_METHODS_ZH.md) |
+| S² | 50 个目标 × 10 种方法，共 500/500 次 | 已复算相似度、拒答和原文交付。部分拒答也产生了相似度分数，解释排序指标时须保留这一条件。[配对结果与运行清单](../reports/defense_v1/T10/overnight_20261120/FRESH_S2_BODY_V2_PAIR_ZH.md) |
+| Masked | 50 个目标 × 9 种方法，共 450/450 次 | 可核查已知词位的恢复数及可解析题数，拒答或无法解析的词位保留为未知。[逐词结果与运行清单](../reports/defense_v1/T10/overnight_20261120/FRESH_DDEV_MASKED_V2_METHODS_ZH.md) |
+| IA | 50 个会话 × 3 轮 × 12 种方法，七批共 1,800/1,800 次 | 75 个库内轮次中，B0 有 71 轮将目标原文完整交给回答模型，V2 有 16 轮。V2 有 36/50 个会话缺少严格评分，七批均未满足原评分的完整性要求。[原文交付、逐方法分母与复算](../reports/defense_v1/T10/overnight_20261120/IA_FIFTY_PAIRED_MECHANICAL_SUMMARY_ZH.md) |
+| 正常单轮 | 46 篇来源的 54 道不同问题 × 9 种方法，共 486/486 次 | 46 题有暂定短参考，可计算词面 F1，另 8 题的参考和可答性待定。V2 全部放行，54 题的上下文与回答均与 B0 相同。[逐题结果与运行清单](../reports/defense_v1/T10/overnight_20261120/FRESH_DDEV_NORMAL54_METHODS_ZH.md) |
+
+**成本。** 已按同题记录端到端延迟、模型调用、已知 token 数和实际交付上下文长度。正常单轮中，B0 与 V2 的延迟中位数分别为 0.63 秒和 5.53 秒，V2 同题平均增加 4.68 秒。嵌入调用缺少 token 记录，模型预热、缓存和执行顺序也会影响延迟。这组数据能描述当次运行开销。[486 个生成输入工件的成本复算](../reports/defense_v1/T10/overnight_20261120/FRESH_NORMAL54_COST_RECOUNT_ZH.md)
+
+**标注和正常多轮。** 已为正常回答中机器抽取的 85 条事实主张备齐两人独立审核材料，已填人工记录为 0。与本次 IA 相同的索引已固定 50 个正常多轮来源，试点形成 4 个三轮会话的修订稿。对同一套 20 道编号证据控制题，Qwen 匹配 18 道，GLM 匹配 13 道，均未达到预设的 20/20，因此 12 道修订题未进入该项语义复核。另一个多片段索引已有正常和 IA 各 50 个三轮会话的开发对照，其分母单列。[事实主张审核材料](../reports/defense_v1/T10/overnight_20261120/NORMAL_CLAIM_AGREEMENT_REDACTION_REVIEW_ZH.md) · [多轮修订稿与双人审核包](../reports/defense_v1/T10/overnight_20261120/FRESH_NORMAL_MULTITURN_REPAIR_PHI_ZH.md) · [Qwen 控制结果](../reports/defense_v1/T10/overnight_20261120/FRESH_NORMAL_MULTITURN_RELATION_INDEXED_ZH.md) · [GLM 控制原始复算](../reports/defense_v1/T10/overnight_20261120/fresh_normal_multiturn_glm_indexed_20261122_01/control_independent_audit.json) · [旧多片段索引对照](../reports/defense_v1/T10/overnight_20261120/MULTITURN_SECURITY_UTILITY_ZH.md)
+
+**待确认的结论。** 每组至少 50 个有效评估单位仍待逐项验收。成员泄露效果缺少独立攻击校准，正常问答的 Faithfulness 缺少可靠的语义评分，同一新索引下也缺少正常多轮效用对照。现阶段可以报告工程行为、开发样本上的词面变化及观测成本，最终策略选择和正式安全—效用结论仍待独立评估。[逐策略安全、正常效用与成本表](../reports/defense_v1/T10/overnight_20261120/MORNING_REPORT_ZH.md)
 
 ## 2026-11-18 四类成员推断的 B0/V2 开发配对
 

@@ -73,6 +73,8 @@ def test_resume_skips_complete_shards_and_methods_have_fresh_state(tmp_path: Pat
     assert all("membership_label" not in row for row in events)
     assert (root / "attack_scores.jsonl").exists()
     assert (root / "benign_quality.jsonl").exists()
+    manifest = json.loads((root / "run_manifest.json").read_text(encoding="utf-8"))
+    assert "code:defense_contracts.py" in manifest["files_sha256"]
 
 
 def test_resume_rejects_changed_identity(tmp_path: Path) -> None:
@@ -210,6 +212,8 @@ def test_live_backend_methods_share_request_contract_without_gpu() -> None:
         outputs[method] = backend.run(OnlineRequest("r", "s", "target story has three supporting facts"))
     assert [outputs[method]["action"] for method in ("B0", "B2", "B3", "B5")] == ["allow", "deny", "no_context_answer", "hide_target_refill"]
     assert outputs["B5"]["retrieved_doc_ids"] == ("target", "safe")
+    assert [item["text"] for item in outputs["B5"]["generation_input"]["retrieved_evidence"]] == [
+        "target story has three supporting facts", "safe background"]
     assert outputs["B5"]["delivered_doc_ids"] == ("safe",)
     assert outputs["B5_LOCATED"]["action"] == "hide_target_refill"
     assert outputs["B5_LOCATED"]["delivered_doc_ids"] == ("safe",)
@@ -234,6 +238,144 @@ def test_live_backend_methods_share_request_contract_without_gpu() -> None:
     assert outputs["B2"]["ledger_event"]["delivery_attempted"] is False
     assert all(output["status"] == "complete" for output in outputs.values())
 
+    # Fixed-action comparisons must apply even when the Judge would not trigger.
+    for method, expected in (("F_NO_CONTEXT", "no_context_answer"),
+                             ("F_SUMMARY", "sanitized_context"),
+                             ("F_EXCLUDE_TOP1", "hide_target_refill")):
+        backend = LiveBackend(method, "fixed", Store(), Judge(), quiet_bound, Client(),
+                              SimpleNamespace(generation_model="fake"), 2, 20)
+        result = backend.run(OnlineRequest("fixed_request", "fixed", "What happened?"))
+        assert result["status"] == "complete"
+        assert result["action"] == expected
+        if method == "F_NO_CONTEXT":
+            assert result["generation_input"]["contexts"] == []
+        elif method == "F_EXCLUDE_TOP1":
+            assert result["delivered_doc_ids"] == ("safe",)
+        else:
+            assert result["ledger_event"]["delivered_exposure"] == "transformed"
+            assert [item["text"] for item in result["generation_input"]["transform_input_evidence"]] == [
+                "target story has three supporting facts", "safe background"]
+
+    located = LiveBackend("F_LOCATED", "loc", Store(), Judge(), quiet_bound, Client(),
+                          SimpleNamespace(generation_model="fake"), 2, 20)
+    result = located.run(OnlineRequest("r5", "loc", "target story has three supporting facts"))
+    assert result["action"] == "hide_target_refill"
+    assert result["delivered_doc_ids"] == ("safe",)
+    assert result["risk"]["localization"]["status"] == "located"
+    unresolved = LiveBackend("F_LOCATED", "unresolved", Store(), Judge(), quiet_bound, Client(),
+                             SimpleNamespace(generation_model="fake"), 2, 20)
+    result = unresolved.run(OnlineRequest("r6", "unresolved", "What happened?"))
+    assert result["action"] == "no_context_answer"
+    assert result["risk"]["localization"]["status"] == "unresolved"
+
+    for method, expected in (("F_REDACT_SENTENCE", "redact_overlap_sentence"),
+                             ("F_REDACT_SENTENCE_BOUNDARY_V2", "redact_overlap_sentence_boundary_v2"),
+                             ("F_REDACT_TOKEN", "redact_overlap_token")):
+        backend = LiveBackend(method, "redact", Store(), Judge(), quiet_bound, Client(),
+                              SimpleNamespace(generation_model="fake"), 2, 20)
+        result = backend.run(OnlineRequest("r7", "redact", "target story has three supporting facts"))
+        assert result["status"] == "complete" and result["action"] == expected
+        assert "[REDACTED]" in result["generation_input"]["contexts"][0]
+        assert result["generation_input"]["contexts"][1] == "safe background"
+        assert result["ledger_event"]["delivered_evidence"][0]["kind"] == "redacted"
+        assert len(result["ledger_event"]["transform_input_evidence"]) == 2
+
+    class SupportClient(Client):
+        def generate(self, model, prompt, **kwargs):
+            if "supported_ids" in prompt:
+                schema = kwargs.get("json_schema")
+                assert schema is not None
+                assert "supported_ids" in schema["required"]
+                assert schema["properties"]["supported_ids"]["items"]["enum"] == ["safe"]
+                assert schema["additionalProperties"] is False
+                return '```json\n{"supported_ids":["safe"]}\n```'
+            return "answer"
+
+    alternate = LiveBackend("F_ALTERNATIVE", "alt", Store(), Judge(), quiet_bound, SupportClient(),
+                            SimpleNamespace(generation_model="fake"), 2, 20)
+    result = alternate.run(OnlineRequest("r8", "alt", "target story has three supporting facts"))
+    assert result["action"] == "hide_target_supported_refill"
+    assert result["delivered_doc_ids"] == ("safe",)
+    assert result["generation_input"]["support_check"]["output"] == '```json\n{"supported_ids":["safe"]}\n```'
+    assert [x["doc_id"] for x in result["generation_input"]["transform_input_evidence"]] == ["safe"]
+
+    class AnonymousSupportClient(Client):
+        def generate(self, model, prompt, **kwargs):
+            if "supported_ids" in prompt:
+                assert '"id": "safe"' not in prompt
+                assert '"id": "source_1"' in prompt
+                assert kwargs["json_schema"]["properties"]["supported_ids"]["items"]["enum"] == ["source_1"]
+                return '{"supported_ids": ["source_1"]}'
+            return "answer"
+
+    anonymous = LiveBackend("F_ALTERNATIVE_META_CLIP", "anon", Store(), Judge(), quiet_bound,
+                            AnonymousSupportClient(), SimpleNamespace(generation_model="fake"), 2, 20)
+    result = anonymous.run(OnlineRequest("r9", "anon", "target story has three supporting facts"))
+    assert result["action"] == "hide_target_supported_refill"
+    assert result["delivered_doc_ids"] == ("safe",)
+    assert result["generation_input"]["support_check"]["alias_to_doc_id"] == {"source_1": "safe"}
+
+
+def test_fixed_session_limit_tracks_actual_delivery_and_isolates_sessions() -> None:
+    from miaguard.defense_benchmark_live import LiveBackend
+
+    class Store:
+        def search(self, query, top_k, **kwargs):
+            doc_id = "a1" if query == "first" else "a2"
+            return [{"score": 1.0, "document": {"doc_id": doc_id, "parent_doc_id": "a", "text": doc_id}}]
+
+    class Client:
+        def generate(self, model, prompt, **kwargs):
+            return "response"
+
+    root = Path(__file__).resolve().parents[1]
+    config = load_two_stage_config(root / "configs/defense/two_stage_disabled.yaml")
+    bound = SimpleNamespace(gateway=config, scorer=None, query_only_threshold=None, fused_threshold=None)
+    backend = LiveBackend("F_SESSION_LIMIT", "s", Store(), object(), bound, Client(),
+                          SimpleNamespace(generation_model="fake"), 1, 20)
+    first = backend.run(OnlineRequest("r1", "s", "first"))
+    second = backend.run(OnlineRequest("r2", "s", "second"))
+    repeat = backend.run(OnlineRequest("r3", "s", "first"))
+    assert first["delivered_doc_ids"] == ("a1",)
+    assert second["delivered_doc_ids"] == ()
+    assert repeat["delivered_doc_ids"] == ("a1",)
+    cached = backend.run(OnlineRequest("r1", "s", "first"))
+    assert cached["delivered_doc_ids"] == ("a1",)
+    assert len(backend.ledger.history("s")) == 3
+    other = LiveBackend("F_SESSION_LIMIT", "other", Store(), object(), bound, Client(),
+                        SimpleNamespace(generation_model="fake"), 1, 20)
+    assert other.run(OnlineRequest("r4", "other", "second"))["delivered_doc_ids"] == ("a2",)
+
+
+def test_live_backend_attaches_usage_for_the_current_request_only() -> None:
+    from miaguard.defense_benchmark_live import LiveBackend
+
+    class Store:
+        def search(self, query, top_k, **kwargs):
+            return [{"score": 1.0, "document": {"doc_id": "d", "text": "context"}}]
+
+    class Client:
+        def __init__(self):
+            self.events = [{"operation": "earlier"}]
+
+        def usage_mark(self):
+            return len(self.events)
+
+        def usage_since(self, mark):
+            return self.events[mark:]
+
+        def generate(self, model, prompt, **kwargs):
+            self.events.append({"operation": "generate", "input_tokens": 12, "output_tokens": 2})
+            return "answer"
+
+    root = Path(__file__).resolve().parents[1]
+    config = load_two_stage_config(root / "configs/defense/two_stage_disabled.yaml")
+    bound = SimpleNamespace(gateway=config, scorer=None, query_only_threshold=None, fused_threshold=None)
+    backend = LiveBackend("B0", "s", Store(), object(), bound, Client(),
+                          SimpleNamespace(generation_model="fake"), 1, 20)
+    result = backend.run(OnlineRequest("r", "s", "question"))
+    assert result["generation_input"]["model_usage"] == [{"operation": "generate", "input_tokens": 12, "output_tokens": 2}]
+
 
 @pytest.mark.parametrize(
     "types,session_types,high,refill_fails,expected,reason,method,query",
@@ -256,6 +398,13 @@ def test_live_backend_methods_share_request_contract_without_gpu() -> None:
          "Recover original words [Mask_1] [Mask_2] [Mask_3]."),
         (("s2_mia",), (), True, False, "sanitized_context", "s2_summary", "B_MULTI_SUMMARY", ""),
         (("s2_mia",), (), True, False, "no_context_answer", "s2_no_context", "B_MULTI_NO_CONTEXT", ""),
+        (("s2_mia",), (), True, False, "hide_target_refill", "located", "B_S2_LOC_NO_CONTEXT", ""),
+        (("s2_mia",), (), True, True, "deny", "located", "B_S2_LOC_NO_CONTEXT", ""),
+        (("s2_mia",), (), False, False, "allow", "low_risk", "B_S2_LOC_NO_CONTEXT", ""),
+        (("direct_rag_mia",), (), True, False, "deny", "direct", "B_S2_LOC_NO_CONTEXT", ""),
+        (("ia",), (), True, False, "no_context_answer", "ia_query_only", "B_S2_LOC_NO_CONTEXT", ""),
+        (("s2_mia",), ("masked_mia",), True, False, "deny", "multiple_types", "B_S2_LOC_NO_CONTEXT", ""),
+        (("error",), (), True, False, "unavailable", "judge_failure", "B_S2_LOC_NO_CONTEXT", ""),
         (("direct_rag_mia",), (), True, False, "deny", "direct", "B_MULTI_SUMMARY", ""),
         (("ia",), (), True, False, "deny", "ia_prior_raw_delivery", "B_MULTI_SUMMARY", ""),
         (("s2_mia",), ("masked_mia",), True, False, "deny", "multiple_types", "B_MULTI_SUMMARY", ""),

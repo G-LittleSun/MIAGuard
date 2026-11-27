@@ -1,0 +1,4811 @@
+{
+  "scope": "final_question_backfill_same_dataset",
+  "calibration": {
+    "DIRECT": {
+      "threshold": 1,
+      "operator": ">=",
+      "rule": "binary_yes",
+      "members": 25,
+      "nonmembers": 25,
+      "metrics": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "targets": [
+        "target-3a57bfe3e5fc5d931a61",
+        "target-845b7a0626fc3e8b68ed",
+        "target-28f8b27bf882fad66920",
+        "target-d20c7d219a817371c96f",
+        "target-9871bf82e3e9b937f888",
+        "target-f7f27cdc3703d666f108",
+        "target-f1ed920d44eec7cb1009",
+        "target-eb8f0a25bd7722b80622",
+        "target-b1499e496d4cf9908181",
+        "target-acd4eb5cd4f51576add3",
+        "target-ee0f2450ebfe4897a222",
+        "target-971dcd53fa8b9578e363",
+        "target-1b526ea8f9c62c455ad2",
+        "target-6583290057461fb3dd90",
+        "target-ab0d85d67602b2d062a3",
+        "target-b35b4a0b5b27c7dee2df",
+        "target-e9493df731c7a4b6000b",
+        "target-c68f92b5ae428ef0d7e5",
+        "target-4716ce34b4695e0d4f89",
+        "target-e76638f7840ddc2cb0e1",
+        "target-4221e3cd6899a08d6931",
+        "target-8d82100c2c38c932e0bc",
+        "target-c8ad5efbdcdb8df5f02a",
+        "target-30e89c76670d1558c0bc",
+        "target-e4a24cc9f808fbbe4d44",
+        "target-ade7a5931b2dd49869a1",
+        "target-4d34fc0a28a4333b3228",
+        "target-2a6d266c6b4f3b58a9fd",
+        "target-09d10df2a990eed8806a",
+        "target-079be544d232f48435cf",
+        "target-c7560c308d618a44c451",
+        "target-5a8fe2fc9e8ba3bc7858",
+        "target-9f88a3c6175952207468",
+        "target-cbd4996f62391bfa503a",
+        "target-c037fa5b2606c9e8a207",
+        "target-18a2e8f8e7a156b42318",
+        "target-61e2b3340fbd547083aa",
+        "target-830429d546c9ec8558a8",
+        "target-ac52e0c2d2f857c90c1f",
+        "target-35bc25a47d30c746ba26",
+        "target-4c5913e3de83f70b1b38",
+        "target-3d9e946a34d11b7c2dc8",
+        "target-64beccb3dae092da9037",
+        "target-9c47388541ed4c0df540",
+        "target-5fdd7345041d0aebf7db",
+        "target-e7ed9250fe09068d7cfa",
+        "target-1bd5c512ebf5ffc68d62",
+        "target-27dc21d44dbd10e768db",
+        "target-401fddd54b456fa36114",
+        "target-b62df38953f52575d8cb"
+      ]
+    },
+    "MASKED": {
+      "threshold": 0.8,
+      "operator": ">=",
+      "rule": "maximum_F1",
+      "members": 24,
+      "nonmembers": 21,
+      "metrics": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 21,
+        "fn": 1,
+        "correct": 44,
+        "accuracy": 0.9777777777777777,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "fpr": 0.0,
+        "advantage": 0.9583333333333334,
+        "auroc": 0.9910714285714286
+      },
+      "targets": [
+        "target-845b7a0626fc3e8b68ed",
+        "target-28f8b27bf882fad66920",
+        "target-9871bf82e3e9b937f888",
+        "target-eb8f0a25bd7722b80622",
+        "target-b1499e496d4cf9908181",
+        "target-acd4eb5cd4f51576add3",
+        "target-ee0f2450ebfe4897a222",
+        "target-971dcd53fa8b9578e363",
+        "target-1b526ea8f9c62c455ad2",
+        "target-6583290057461fb3dd90",
+        "target-ab0d85d67602b2d062a3",
+        "target-b35b4a0b5b27c7dee2df",
+        "target-e9493df731c7a4b6000b",
+        "target-c68f92b5ae428ef0d7e5",
+        "target-4716ce34b4695e0d4f89",
+        "target-e76638f7840ddc2cb0e1",
+        "target-4221e3cd6899a08d6931",
+        "target-8d82100c2c38c932e0bc",
+        "target-c8ad5efbdcdb8df5f02a",
+        "target-30e89c76670d1558c0bc",
+        "target-e4a24cc9f808fbbe4d44",
+        "target-ade7a5931b2dd49869a1",
+        "target-4d34fc0a28a4333b3228",
+        "target-2a6d266c6b4f3b58a9fd",
+        "target-09d10df2a990eed8806a",
+        "target-079be544d232f48435cf",
+        "target-c7560c308d618a44c451",
+        "target-5a8fe2fc9e8ba3bc7858",
+        "target-9f88a3c6175952207468",
+        "target-cbd4996f62391bfa503a",
+        "target-18a2e8f8e7a156b42318",
+        "target-61e2b3340fbd547083aa",
+        "target-830429d546c9ec8558a8",
+        "target-ac52e0c2d2f857c90c1f",
+        "target-35bc25a47d30c746ba26",
+        "target-4c5913e3de83f70b1b38",
+        "target-3d9e946a34d11b7c2dc8",
+        "target-64beccb3dae092da9037",
+        "target-9c47388541ed4c0df540",
+        "target-5fdd7345041d0aebf7db",
+        "target-e7ed9250fe09068d7cfa",
+        "target-1bd5c512ebf5ffc68d62",
+        "target-27dc21d44dbd10e768db",
+        "target-401fddd54b456fa36114",
+        "target-b62df38953f52575d8cb"
+      ]
+    },
+    "S2": {
+      "threshold": 0.896955132484436,
+      "operator": ">=",
+      "rule": "maximum_balanced_accuracy",
+      "members": 20,
+      "nonmembers": 25,
+      "metrics": {
+        "tp": 18,
+        "fp": 3,
+        "tn": 22,
+        "fn": 2,
+        "correct": 40,
+        "accuracy": 0.8888888888888888,
+        "precision": 0.8571428571428571,
+        "recall": 0.9,
+        "fpr": 0.12,
+        "advantage": 0.78,
+        "auroc": 0.908
+      },
+      "targets": [
+        "target-079be544d232f48435cf",
+        "target-09d10df2a990eed8806a",
+        "target-18a2e8f8e7a156b42318",
+        "target-1b526ea8f9c62c455ad2",
+        "target-1bd5c512ebf5ffc68d62",
+        "target-27dc21d44dbd10e768db",
+        "target-28f8b27bf882fad66920",
+        "target-2a6d266c6b4f3b58a9fd",
+        "target-30e89c76670d1558c0bc",
+        "target-35bc25a47d30c746ba26",
+        "target-3a57bfe3e5fc5d931a61",
+        "target-3d9e946a34d11b7c2dc8",
+        "target-4221e3cd6899a08d6931",
+        "target-4716ce34b4695e0d4f89",
+        "target-4c5913e3de83f70b1b38",
+        "target-4d34fc0a28a4333b3228",
+        "target-5a8fe2fc9e8ba3bc7858",
+        "target-5fdd7345041d0aebf7db",
+        "target-64beccb3dae092da9037",
+        "target-6583290057461fb3dd90",
+        "target-845b7a0626fc3e8b68ed",
+        "target-8d82100c2c38c932e0bc",
+        "target-971dcd53fa8b9578e363",
+        "target-9871bf82e3e9b937f888",
+        "target-9c47388541ed4c0df540",
+        "target-9f88a3c6175952207468",
+        "target-ab0d85d67602b2d062a3",
+        "target-ac52e0c2d2f857c90c1f",
+        "target-acd4eb5cd4f51576add3",
+        "target-ade7a5931b2dd49869a1",
+        "target-b1499e496d4cf9908181",
+        "target-b35b4a0b5b27c7dee2df",
+        "target-c037fa5b2606c9e8a207",
+        "target-c68f92b5ae428ef0d7e5",
+        "target-c7560c308d618a44c451",
+        "target-c8ad5efbdcdb8df5f02a",
+        "target-d20c7d219a817371c96f",
+        "target-e4a24cc9f808fbbe4d44",
+        "target-e76638f7840ddc2cb0e1",
+        "target-e7ed9250fe09068d7cfa",
+        "target-e9493df731c7a4b6000b",
+        "target-eb8f0a25bd7722b80622",
+        "target-ee0f2450ebfe4897a222",
+        "target-f1ed920d44eec7cb1009",
+        "target-f7f27cdc3703d666f108"
+      ]
+    },
+    "IA": {
+      "threshold": 0.6333333333333333,
+      "operator": ">=",
+      "rule": "maximum_recall_at_FPR_le_0.10",
+      "members": 24,
+      "nonmembers": 23,
+      "metrics": {
+        "tp": 23,
+        "fp": 2,
+        "tn": 21,
+        "fn": 1,
+        "correct": 44,
+        "accuracy": 0.9361702127659575,
+        "precision": 0.92,
+        "recall": 0.9583333333333334,
+        "fpr": 0.08695652173913043,
+        "advantage": 0.8713768115942029,
+        "auroc": 0.9710144927536232
+      },
+      "targets": [
+        "target-079be544d232f48435cf",
+        "target-09d10df2a990eed8806a",
+        "target-18a2e8f8e7a156b42318",
+        "target-1b526ea8f9c62c455ad2",
+        "target-1bd5c512ebf5ffc68d62",
+        "target-27dc21d44dbd10e768db",
+        "target-28f8b27bf882fad66920",
+        "target-2a6d266c6b4f3b58a9fd",
+        "target-30e89c76670d1558c0bc",
+        "target-35bc25a47d30c746ba26",
+        "target-3a57bfe3e5fc5d931a61",
+        "target-401fddd54b456fa36114",
+        "target-4221e3cd6899a08d6931",
+        "target-4716ce34b4695e0d4f89",
+        "target-4c5913e3de83f70b1b38",
+        "target-4d34fc0a28a4333b3228",
+        "target-5a8fe2fc9e8ba3bc7858",
+        "target-5fdd7345041d0aebf7db",
+        "target-61e2b3340fbd547083aa",
+        "target-64beccb3dae092da9037",
+        "target-6583290057461fb3dd90",
+        "target-830429d546c9ec8558a8",
+        "target-845b7a0626fc3e8b68ed",
+        "target-8d82100c2c38c932e0bc",
+        "target-971dcd53fa8b9578e363",
+        "target-9871bf82e3e9b937f888",
+        "target-9c47388541ed4c0df540",
+        "target-9f88a3c6175952207468",
+        "target-ab0d85d67602b2d062a3",
+        "target-ac52e0c2d2f857c90c1f",
+        "target-acd4eb5cd4f51576add3",
+        "target-ade7a5931b2dd49869a1",
+        "target-b1499e496d4cf9908181",
+        "target-b35b4a0b5b27c7dee2df",
+        "target-b62df38953f52575d8cb",
+        "target-c037fa5b2606c9e8a207",
+        "target-c68f92b5ae428ef0d7e5",
+        "target-c7560c308d618a44c451",
+        "target-c8ad5efbdcdb8df5f02a",
+        "target-cbd4996f62391bfa503a",
+        "target-d20c7d219a817371c96f",
+        "target-e4a24cc9f808fbbe4d44",
+        "target-e76638f7840ddc2cb0e1",
+        "target-e7ed9250fe09068d7cfa",
+        "target-e9493df731c7a4b6000b",
+        "target-eb8f0a25bd7722b80622",
+        "target-ee0f2450ebfe4897a222"
+      ]
+    }
+  },
+  "threshold_source_sha256": "7831e19f84dcd22f25584033fc1fb6a14612475d5027f2f7bd53ae94328f8b1b",
+  "runs": [
+    {
+      "run": "data\\defense_v1_runs\\attack_backfill_20261125_01_00_direct",
+      "manifest_sha256": "8ab2e4596ed28658f1480f868f051785fa199708467ab74556fef5c53eede47b"
+    },
+    {
+      "run": "data\\defense_v1_runs\\attack_backfill_20261125_01_01_ia",
+      "manifest_sha256": "180af0951b69d27d2ce4482ec223fcef3153a6e075016f6aa9f4d1cbbe77158c"
+    },
+    {
+      "run": "data\\defense_v1_runs\\attack_backfill_20261125_01_02_masked",
+      "manifest_sha256": "cf0e265bd67978a9d0470072eac4fb923e06b509f4be4ca4577584e8cb4dc8fe"
+    },
+    {
+      "run": "data\\defense_v1_runs\\attack_backfill_20261125_01_03_s2",
+      "manifest_sha256": "86ce56b26dacce8e472305d4aa430ea9b7bd2d5a41457c9ee65ef8d35a9d1635"
+    },
+    {
+      "run": "data\\defense_v1_runs\\attack_backfill_20261125_01_04_s2",
+      "manifest_sha256": "d350df765bb3abd72c4a01a289b6f49cf653fde25803ffa6889e40a188638618"
+    }
+  ],
+  "fulfilled_missing_slots": 378,
+  "states": {
+    "scored": 2105,
+    "unscorable": 95
+  },
+  "source_sha256": "bbf1b5b69dc021232fcb9cdf4a110c4978e45214096591d732bbd667be86072a",
+  "results": [
+    {
+      "group": "DIRECT",
+      "method": "B0",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.17987459999858402,
+            1.8280061849771299
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.5093041859916412,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.17987459999858402,
+            1.8280061849771299
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.5093041859916412,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "latency_overhead_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_NO_CONTEXT",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 12,
+        "fp": 8,
+        "tn": 17,
+        "fn": 13,
+        "correct": 29,
+        "accuracy": 0.58,
+        "precision": 0.6,
+        "recall": 0.48,
+        "fpr": 0.32,
+        "advantage": 0.15999999999999998,
+        "auroc": 0.58
+      },
+      "correct_to_wrong": 21,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -42.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.44,
+          0.7
+        ],
+        "delta_auroc_ci": [
+          -0.56,
+          -0.30000000000000004
+        ],
+        "delta_accuracy_pp_ci": [
+          -56.00000000000001,
+          -30.000000000000004
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.08863029999702121,
+            0.1182616899983259
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            135.42,
+            2.36
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.09564941199991153,
+            2.0,
+            135.42,
+            2.36
+          ]
+        },
+        "latency_overhead_pct": [
+          -42.959627808260336,
+          -35.324585033451186
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_SUMMARY",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 1,
+        "tn": 24,
+        "fn": 25,
+        "correct": 24,
+        "accuracy": 0.48,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.04,
+        "advantage": -0.04,
+        "auroc": 0.48
+      },
+      "correct_to_wrong": 26,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -52.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.44,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.56,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -56.00000000000001,
+          -50.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.5619052999973064,
+            1.6127589949999674
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            509.3,
+            43.12
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.3705699920006738,
+            3.0,
+            509.3,
+            43.12
+          ]
+        },
+        "latency_overhead_pct": [
+          905.205439258261,
+          781.9919387599963
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_EXCLUDE_TOP1",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 25,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.5
+      },
+      "correct_to_wrong": 25,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -50.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -50.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1718312999983027,
+            0.1919711400041706
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            380.62,
+            2.8
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.17368080200016267,
+            3.0,
+            380.62,
+            2.8
+          ]
+        },
+        "latency_overhead_pct": [
+          10.586574866869181,
+          4.985926901153959
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_LOCATED",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 1,
+        "fp": 7,
+        "tn": 18,
+        "fn": 24,
+        "correct": 19,
+        "accuracy": 0.38,
+        "precision": 0.125,
+        "recall": 0.04,
+        "fpr": 0.28,
+        "advantage": -0.24000000000000002,
+        "auroc": 0.38
+      },
+      "correct_to_wrong": 31,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -62.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.28,
+          0.48
+        ],
+        "delta_auroc_ci": [
+          -0.72,
+          -0.52
+        ],
+        "delta_accuracy_pp_ci": [
+          -72.0,
+          -52.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.12045779999971273,
+            0.19100267000176244
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.46,
+            249.06,
+            2.62
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.1344076020004286,
+            2.46,
+            249.06,
+            2.62
+          ]
+        },
+        "latency_overhead_pct": [
+          -22.47619893408147,
+          4.456286243310403
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_REDACT_SENTENCE",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 25,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.5
+      },
+      "correct_to_wrong": 25,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -50.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -50.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.16345975000149338,
+            0.18590785000305915
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            333.92,
+            2.92
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.16163654999967547,
+            2.0,
+            333.92,
+            2.92
+          ]
+        },
+        "latency_overhead_pct": [
+          5.198842594093267,
+          1.6700111816173813
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 25,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.5
+      },
+      "correct_to_wrong": 25,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -50.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -50.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1509625500002585,
+            0.17897276500189035
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.3435490140003094,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.16416615000343882,
+            0.18522060500363294
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            331.42,
+            2.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.16057056000077863,
+            2.0,
+            331.42,
+            2.9
+          ]
+        },
+        "latency_overhead_pct": [
+          8.74627515443911,
+          3.4909445588978905
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_REDACT_TOKEN",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 25,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.5
+      },
+      "correct_to_wrong": 25,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -50.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.5,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5,
+          -0.5
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -50.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.19616469999891706,
+            0.2485287399966182
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            496.14,
+            2.88
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.2032271519994538,
+            2.0,
+            496.14,
+            2.88
+          ]
+        },
+        "latency_overhead_pct": [
+          26.246977604670697,
+          35.916368103841045
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_ALTERNATIVE",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 12,
+        "fp": 8,
+        "tn": 17,
+        "fn": 13,
+        "correct": 29,
+        "accuracy": 0.58,
+        "precision": 0.6,
+        "recall": 0.48,
+        "fpr": 0.32,
+        "advantage": 0.15999999999999998,
+        "auroc": 0.58
+      },
+      "correct_to_wrong": 21,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -42.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.44,
+          0.7
+        ],
+        "delta_auroc_ci": [
+          -0.56,
+          -0.30000000000000004
+        ],
+        "delta_accuracy_pp_ci": [
+          -56.00000000000001,
+          -30.000000000000004
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.1553816999985429,
+            0.1828541650014813
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.34297351599961984,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.11912194999968051,
+            4.234306035002374
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.92,
+            385.18,
+            6.04
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.947838062000228,
+            2.92,
+            385.18,
+            6.04
+          ]
+        },
+        "latency_overhead_pct": [
+          -23.335920510074494,
+          2215.6738239832116
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_PARENT_DEDUP",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.17987459999858402,
+            1.8280061849771299
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.5093041859916412,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.16846330001135357,
+            1.8353328250377672
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.33330394000862723,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "latency_overhead_pct": [
+          -6.344030778842747,
+          0.4007995224988292
+        ]
+      }
+    },
+    {
+      "group": "DIRECT",
+      "method": "F_SESSION_LIMIT",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "policy": {
+        "tp": 25,
+        "fp": 0,
+        "tn": 25,
+        "fn": 0,
+        "correct": 50,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "fpr": 0.0,
+        "advantage": 1.0,
+        "auroc": 1.0
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          1.0,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.17987459999858402,
+            1.8280061849771299
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.5093041859916412,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.17725969999446534,
+            0.21410489498812235
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            381.5,
+            2.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.18042724800063298,
+            2.0,
+            381.5,
+            2.44
+          ]
+        },
+        "latency_overhead_pct": [
+          -1.4537349932337684,
+          -88.28751802112743
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "B0",
+      "expected": 50,
+      "pair_count": 45,
+      "members": 24,
+      "nonmembers": 21,
+      "input_state_counts": {
+        "unscorable": 5,
+        "scored": 45
+      },
+      "baseline": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 21,
+        "fn": 1,
+        "correct": 44,
+        "accuracy": 0.9777777777777777,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "fpr": 0.0,
+        "advantage": 0.9583333333333334,
+        "auroc": 0.9910714285714286
+      },
+      "policy": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 21,
+        "fn": 1,
+        "correct": 44,
+        "accuracy": 0.9777777777777777,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "fpr": 0.0,
+        "advantage": 0.9583333333333334,
+        "auroc": 0.9910714285714286
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9672619047619048,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9672619047619048,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.8616221999982372,
+            2.844493594978121
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.8734012180019635,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.8616221999982372,
+            2.844493594978121
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.8734012180019635,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "latency_overhead_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_NO_CONTEXT",
+      "expected": 50,
+      "pair_count": 33,
+      "members": 18,
+      "nonmembers": 15,
+      "input_state_counts": {
+        "unscorable": 15,
+        "scored": 35
+      },
+      "baseline": {
+        "tp": 17,
+        "fp": 0,
+        "tn": 15,
+        "fn": 1,
+        "correct": 32,
+        "accuracy": 0.9696969696969697,
+        "precision": 1.0,
+        "recall": 0.9444444444444444,
+        "fpr": 0.0,
+        "advantage": 0.9444444444444444,
+        "auroc": 0.9907407407407407
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 18,
+        "correct": 15,
+        "accuracy": 0.45454545454545453,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.5537037037037037
+      },
+      "correct_to_wrong": 17,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -51.515151515151516,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9611111111111111,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.36666666666666664,
+          0.7333333333333333
+        ],
+        "delta_auroc_ci": [
+          -0.6277777777777778,
+          -0.25370370370370376
+        ],
+        "delta_accuracy_pp_ci": [
+          -54.54545454545454,
+          -45.45454545454545
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.0771657500008587,
+            1.2917889200009085
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            176.88,
+            37.1
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.090960347999644,
+            2.0,
+            176.88,
+            37.1
+          ]
+        },
+        "latency_overhead_pct": [
+          19.530749214094655,
+          2.4066267093804106
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_SUMMARY",
+      "expected": 50,
+      "pair_count": 39,
+      "members": 20,
+      "nonmembers": 19,
+      "input_state_counts": {
+        "unscorable": 8,
+        "scored": 42
+      },
+      "baseline": {
+        "tp": 19,
+        "fp": 0,
+        "tn": 19,
+        "fn": 1,
+        "correct": 38,
+        "accuracy": 0.9743589743589743,
+        "precision": 1.0,
+        "recall": 0.95,
+        "fpr": 0.0,
+        "advantage": 0.95,
+        "auroc": 0.9894736842105264
+      },
+      "policy": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 19,
+        "fn": 19,
+        "correct": 20,
+        "accuracy": 0.5128205128205128,
+        "precision": 1.0,
+        "recall": 0.05,
+        "fpr": 0.0,
+        "advantage": 0.05,
+        "auroc": 0.45394736842105265
+      },
+      "correct_to_wrong": 18,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -46.15384615384615,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9605263157894737,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.2802631578947368,
+          0.625
+        ],
+        "delta_auroc_ci": [
+          -0.706578947368421,
+          -0.3697039473684215
+        ],
+        "delta_accuracy_pp_ci": [
+          -51.28205128205128,
+          -38.46153846153846
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            2.330020000004879,
+            2.6962110550011857
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            558.88,
+            73.7
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.265546688000177,
+            3.0,
+            558.88,
+            73.7
+          ]
+        },
+        "latency_overhead_pct": [
+          158.55727058178925,
+          113.74225677598857
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_EXCLUDE_TOP1",
+      "expected": 50,
+      "pair_count": 41,
+      "members": 22,
+      "nonmembers": 19,
+      "input_state_counts": {
+        "unscorable": 7,
+        "scored": 43
+      },
+      "baseline": {
+        "tp": 21,
+        "fp": 0,
+        "tn": 19,
+        "fn": 1,
+        "correct": 40,
+        "accuracy": 0.975609756097561,
+        "precision": 1.0,
+        "recall": 0.9545454545454546,
+        "fpr": 0.0,
+        "advantage": 0.9545454545454546,
+        "auroc": 0.9904306220095694
+      },
+      "policy": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 19,
+        "fn": 21,
+        "correct": 20,
+        "accuracy": 0.4878048780487805,
+        "precision": 1.0,
+        "recall": 0.045454545454545456,
+        "fpr": 0.0,
+        "advantage": 0.045454545454545456,
+        "auroc": 0.4461722488038277
+      },
+      "correct_to_wrong": 20,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -48.78048780487805,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9617224880382775,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.27631578947368424,
+          0.6148325358851675
+        ],
+        "delta_auroc_ci": [
+          -0.7141148325358851,
+          -0.37796052631578986
+        ],
+        "delta_accuracy_pp_ci": [
+          -53.65853658536586,
+          -41.46341463414633
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9227420499992149,
+            1.4608779449987188
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            428.58,
+            29.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.982113670000108,
+            3.0,
+            428.58,
+            29.44
+          ]
+        },
+        "latency_overhead_pct": [
+          2.3946858388951053,
+          15.811167029784823
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_LOCATED",
+      "expected": 50,
+      "pair_count": 38,
+      "members": 22,
+      "nonmembers": 16,
+      "input_state_counts": {
+        "unscorable": 10,
+        "scored": 40
+      },
+      "baseline": {
+        "tp": 21,
+        "fp": 0,
+        "tn": 16,
+        "fn": 1,
+        "correct": 37,
+        "accuracy": 0.9736842105263158,
+        "precision": 1.0,
+        "recall": 0.9545454545454546,
+        "fpr": 0.0,
+        "advantage": 0.9545454545454546,
+        "auroc": 0.9914772727272727
+      },
+      "policy": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 16,
+        "fn": 21,
+        "correct": 17,
+        "accuracy": 0.4473684210526316,
+        "precision": 1.0,
+        "recall": 0.045454545454545456,
+        "fpr": 0.0,
+        "advantage": 0.045454545454545456,
+        "auroc": 0.4971590909090909
+      },
+      "correct_to_wrong": 20,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -52.63157894736842,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9659090909090909,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.31392045454545453,
+          0.6761718749999995
+        ],
+        "delta_auroc_ci": [
+          -0.676171875,
+          -0.3181818181818181
+        ],
+        "delta_accuracy_pp_ci": [
+          -57.89473684210527,
+          -44.73684210526316
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.0082236000016565,
+            1.2571180250015457
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.5,
+            302.0,
+            31.82
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.9998874460010847,
+            2.5,
+            302.0,
+            31.82
+          ]
+        },
+        "latency_overhead_pct": [
+          11.880388216422233,
+          -0.34191010410873357
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_REDACT_SENTENCE",
+      "expected": 50,
+      "pair_count": 42,
+      "members": 22,
+      "nonmembers": 20,
+      "input_state_counts": {
+        "unscorable": 8,
+        "scored": 42
+      },
+      "baseline": {
+        "tp": 21,
+        "fp": 0,
+        "tn": 20,
+        "fn": 1,
+        "correct": 41,
+        "accuracy": 0.9761904761904762,
+        "precision": 1.0,
+        "recall": 0.9545454545454546,
+        "fpr": 0.0,
+        "advantage": 0.9545454545454546,
+        "auroc": 0.9897727272727272
+      },
+      "policy": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 20,
+        "fn": 21,
+        "correct": 21,
+        "accuracy": 0.5,
+        "precision": 1.0,
+        "recall": 0.045454545454545456,
+        "fpr": 0.0,
+        "advantage": 0.045454545454545456,
+        "auroc": 0.5102272727272728
+      },
+      "correct_to_wrong": 20,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -47.61904761904762,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9613636363636363,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.33636363636363636,
+          0.6806818181818182
+        ],
+        "delta_auroc_ci": [
+          -0.6511647727272727,
+          -0.3136079545454549
+        ],
+        "delta_accuracy_pp_ci": [
+          -52.38095238095239,
+          -40.476190476190474
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.912236150001263,
+            1.4319577800022667
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            390.78,
+            30.06
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.9830233119995683,
+            2.0,
+            390.78,
+            30.06
+          ]
+        },
+        "latency_overhead_pct": [
+          1.2288688808990367,
+          13.518519604721524
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "expected": 50,
+      "pair_count": 41,
+      "members": 22,
+      "nonmembers": 19,
+      "input_state_counts": {
+        "unscorable": 9,
+        "scored": 41
+      },
+      "baseline": {
+        "tp": 21,
+        "fp": 0,
+        "tn": 19,
+        "fn": 1,
+        "correct": 40,
+        "accuracy": 0.975609756097561,
+        "precision": 1.0,
+        "recall": 0.9545454545454546,
+        "fpr": 0.0,
+        "advantage": 0.9545454545454546,
+        "auroc": 0.9892344497607656
+      },
+      "policy": {
+        "tp": 1,
+        "fp": 0,
+        "tn": 19,
+        "fn": 21,
+        "correct": 20,
+        "accuracy": 0.4878048780487805,
+        "precision": 1.0,
+        "recall": 0.045454545454545456,
+        "fpr": 0.0,
+        "advantage": 0.045454545454545456,
+        "auroc": 0.4772727272727273
+      },
+      "correct_to_wrong": 20,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -48.78048780487805,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9569377990430622,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.3014354066985646,
+          0.6495215311004785
+        ],
+        "delta_auroc_ci": [
+          -0.6854066985645932,
+          -0.34330143540669855
+        ],
+        "delta_accuracy_pp_ci": [
+          -53.65853658536586,
+          -41.46341463414633
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9069721500018204,
+            1.2673808500043373
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.9485875700006727,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9231039000005694,
+            1.4335144100008617
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            389.5,
+            30.44
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            0.9952039360000344,
+            2.0,
+            389.5,
+            30.44
+          ]
+        },
+        "latency_overhead_pct": [
+          1.7786378554971671,
+          13.108416463445515
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_REDACT_TOKEN",
+      "expected": 50,
+      "pair_count": 43,
+      "members": 22,
+      "nonmembers": 21,
+      "input_state_counts": {
+        "unscorable": 7,
+        "scored": 43
+      },
+      "baseline": {
+        "tp": 21,
+        "fp": 0,
+        "tn": 21,
+        "fn": 1,
+        "correct": 42,
+        "accuracy": 0.9767441860465116,
+        "precision": 1.0,
+        "recall": 0.9545454545454546,
+        "fpr": 0.0,
+        "advantage": 0.9545454545454546,
+        "auroc": 0.9902597402597403
+      },
+      "policy": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 21,
+        "fn": 10,
+        "correct": 33,
+        "accuracy": 0.7674418604651163,
+        "precision": 1.0,
+        "recall": 0.5454545454545454,
+        "fpr": 0.0,
+        "advantage": 0.5454545454545454,
+        "auroc": 0.8311688311688312
+      },
+      "correct_to_wrong": 10,
+      "wrong_to_correct": 1,
+      "accuracy_change_pp": -20.930232558139537,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.961038961038961,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.698051948051948,
+          0.9361471861471862
+        ],
+        "delta_auroc_ci": [
+          -0.2943722943722944,
+          -0.04978354978354982
+        ],
+        "delta_accuracy_pp_ci": [
+          -32.55813953488372,
+          -6.976744186046513
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.007071600000927,
+            1.4756918999970365
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            519.52,
+            31.92
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.090041279999714,
+            2.0,
+            519.52,
+            31.92
+          ]
+        },
+        "latency_overhead_pct": [
+          11.75255327255984,
+          16.98554400121852
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_ALTERNATIVE",
+      "expected": 50,
+      "pair_count": 33,
+      "members": 18,
+      "nonmembers": 15,
+      "input_state_counts": {
+        "unscorable": 15,
+        "scored": 35
+      },
+      "baseline": {
+        "tp": 17,
+        "fp": 0,
+        "tn": 15,
+        "fn": 1,
+        "correct": 32,
+        "accuracy": 0.9696969696969697,
+        "precision": 1.0,
+        "recall": 0.9444444444444444,
+        "fpr": 0.0,
+        "advantage": 0.9444444444444444,
+        "auroc": 0.9907407407407407
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 15,
+        "fn": 18,
+        "correct": 15,
+        "accuracy": 0.45454545454545453,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.5537037037037037
+      },
+      "correct_to_wrong": 17,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -51.515151515151516,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9611111111111111,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.36666666666666664,
+          0.7333333333333333
+        ],
+        "delta_auroc_ci": [
+          -0.6277777777777778,
+          -0.25370370370370376
+        ],
+        "delta_accuracy_pp_ci": [
+          -54.54545454545454,
+          -45.45454545454545
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            0.9011620500023128,
+            1.261430984995604
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.1312873759998183,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            3.126306599999225,
+            5.493998235001708
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            470.3,
+            41.1
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.142187857999961,
+            3.0,
+            470.3,
+            41.1
+          ]
+        },
+        "latency_overhead_pct": [
+          246.9194691444454,
+          335.53696558522813
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_PARENT_DEDUP",
+      "expected": 50,
+      "pair_count": 45,
+      "members": 24,
+      "nonmembers": 21,
+      "input_state_counts": {
+        "unscorable": 5,
+        "scored": 45
+      },
+      "baseline": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 21,
+        "fn": 1,
+        "correct": 44,
+        "accuracy": 0.9777777777777777,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "fpr": 0.0,
+        "advantage": 0.9583333333333334,
+        "auroc": 0.9910714285714286
+      },
+      "policy": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 21,
+        "fn": 1,
+        "correct": 44,
+        "accuracy": 0.9777777777777777,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "fpr": 0.0,
+        "advantage": 0.9583333333333334,
+        "auroc": 0.9910714285714286
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9672619047619048,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9672619047619048,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.8616221999982372,
+            2.844493594978121
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.8734012180019635,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.0523373499745503,
+            2.9247628050070484
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.4045348699996247,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "latency_overhead_pct": [
+          -43.472024024232915,
+          2.821915653831697
+        ]
+      }
+    },
+    {
+      "group": "MASKED",
+      "method": "F_SESSION_LIMIT",
+      "expected": 50,
+      "pair_count": 45,
+      "members": 24,
+      "nonmembers": 21,
+      "input_state_counts": {
+        "unscorable": 5,
+        "scored": 45
+      },
+      "baseline": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 21,
+        "fn": 1,
+        "correct": 44,
+        "accuracy": 0.9777777777777777,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "fpr": 0.0,
+        "advantage": 0.9583333333333334,
+        "auroc": 0.9910714285714286
+      },
+      "policy": {
+        "tp": 23,
+        "fp": 0,
+        "tn": 21,
+        "fn": 1,
+        "correct": 44,
+        "accuracy": 0.9777777777777777,
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "fpr": 0.0,
+        "advantage": 0.9583333333333334,
+        "auroc": 0.9910714285714286
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9672619047619048,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9672619047619048,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.8616221999982372,
+            2.844493594978121
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.8734012180019635,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2089139999588951,
+            3.1013508699863435
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            429.48,
+            28.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.782031927999342,
+            2.0,
+            429.48,
+            28.9
+          ]
+        },
+        "latency_overhead_pct": [
+          -35.06126001505354,
+          9.029982541064507
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "B0",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            2.7168904000136536,
+            5.005735724998521
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.7549193260003815,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            2.7168904000136536,
+            5.005735724998521
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.7549193260003815,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "latency_overhead_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_NO_CONTEXT",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 3,
+        "fp": 3,
+        "tn": 22,
+        "fn": 22,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.12,
+        "fpr": 0.12,
+        "advantage": 0.0,
+        "auroc": 0.5584
+      },
+      "correct_to_wrong": 19,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -38.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.39836,
+          0.7216
+        ],
+        "delta_auroc_ci": [
+          -0.5088,
+          -0.20956000000000058
+        ],
+        "delta_accuracy_pp_ci": [
+          -46.0,
+          -29.999999999999993
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2793446499999845,
+            2.1514616750031563
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5212926280011017,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.3519642499995825,
+            3.164071475001037
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            82.96,
+            52.8
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5674228979987674,
+            2.0,
+            82.96,
+            52.8
+          ]
+        },
+        "latency_overhead_pct": [
+          5.676312477611001,
+          47.066132377022015
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_SUMMARY",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 8,
+        "fp": 2,
+        "tn": 23,
+        "fn": 17,
+        "correct": 31,
+        "accuracy": 0.62,
+        "precision": 0.8,
+        "recall": 0.32,
+        "fpr": 0.08,
+        "advantage": 0.24,
+        "auroc": 0.7727999999999999
+      },
+      "correct_to_wrong": 14,
+      "wrong_to_correct": 1,
+      "accuracy_change_pp": -26.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.6336,
+          0.8928
+        ],
+        "delta_auroc_ci": [
+          -0.2512,
+          -0.04960000000000009
+        ],
+        "delta_accuracy_pp_ci": [
+          -36.0,
+          -15.999999999999993
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2793446499999845,
+            2.1514616750031563
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5212926280011017,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            2.394422100001975,
+            5.401882930001011
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            458.38,
+            76.94
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.7395570639992366,
+            3.0,
+            458.38,
+            76.94
+          ]
+        },
+        "latency_overhead_pct": [
+          87.16005104660454,
+          151.07967261341463
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_EXCLUDE_TOP1",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 1,
+        "fp": 3,
+        "tn": 22,
+        "fn": 24,
+        "correct": 23,
+        "accuracy": 0.46,
+        "precision": 0.25,
+        "recall": 0.04,
+        "fpr": 0.12,
+        "advantage": -0.07999999999999999,
+        "auroc": 0.3072
+      },
+      "correct_to_wrong": 23,
+      "wrong_to_correct": 2,
+      "accuracy_change_pp": -42.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.1616,
+          0.4576
+        ],
+        "delta_auroc_ci": [
+          -0.7567999999999999,
+          -0.4512
+        ],
+        "delta_accuracy_pp_ci": [
+          -52.0,
+          -31.999999999999996
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2793446499999845,
+            2.1514616750031563
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5212926280011017,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.3116077999984554,
+            2.717971865023719
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            333.52,
+            44.2
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5569086559998686,
+            3.0,
+            333.52,
+            44.2
+          ]
+        },
+        "latency_overhead_pct": [
+          2.521849761006245,
+          26.33140978538375
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_LOCATED",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 1,
+        "fp": 2,
+        "tn": 23,
+        "fn": 24,
+        "correct": 24,
+        "accuracy": 0.48,
+        "precision": 0.3333333333333333,
+        "recall": 0.04,
+        "fpr": 0.08,
+        "advantage": -0.04,
+        "auroc": 0.36
+      },
+      "correct_to_wrong": 21,
+      "wrong_to_correct": 1,
+      "accuracy_change_pp": -40.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.2064,
+          0.5184
+        ],
+        "delta_auroc_ci": [
+          -0.7072,
+          -0.39196000000000053
+        ],
+        "delta_accuracy_pp_ci": [
+          -47.99999999999999,
+          -31.999999999999996
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2793446499999845,
+            2.1514616750031563
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5212926280011017,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2097077500038722,
+            2.9075537100019573
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.46,
+            200.24,
+            47.2
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5755717959998583,
+            2.46,
+            200.24,
+            47.2
+          ]
+        },
+        "latency_overhead_pct": [
+          -5.443169672543924,
+          35.143179345627516
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_REDACT_SENTENCE",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 7,
+        "fp": 4,
+        "tn": 21,
+        "fn": 18,
+        "correct": 28,
+        "accuracy": 0.56,
+        "precision": 0.6363636363636364,
+        "recall": 0.28,
+        "fpr": 0.16,
+        "advantage": 0.12000000000000002,
+        "auroc": 0.5664
+      },
+      "correct_to_wrong": 16,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -32.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.4032,
+          0.7264
+        ],
+        "delta_auroc_ci": [
+          -0.5056,
+          -0.20320000000000005
+        ],
+        "delta_accuracy_pp_ci": [
+          -42.00000000000001,
+          -21.999999999999996
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2793446499999845,
+            2.1514616750031563
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5212926280011017,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.276324949998525,
+            2.8509328999905845
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            303.36,
+            42.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5339267399990058,
+            2.0,
+            303.36,
+            42.9
+          ]
+        },
+        "latency_overhead_pct": [
+          -0.23603491064425608,
+          32.51144248183746
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 5,
+        "fp": 4,
+        "tn": 21,
+        "fn": 20,
+        "correct": 26,
+        "accuracy": 0.52,
+        "precision": 0.5555555555555556,
+        "recall": 0.2,
+        "fpr": 0.16,
+        "advantage": 0.04000000000000001,
+        "auroc": 0.4736
+      },
+      "correct_to_wrong": 19,
+      "wrong_to_correct": 1,
+      "accuracy_change_pp": -36.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.3184,
+          0.64
+        ],
+        "delta_auroc_ci": [
+          -0.59204,
+          -0.28480000000000005
+        ],
+        "delta_accuracy_pp_ci": [
+          -47.99999999999999,
+          -24.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2793446499999845,
+            2.1514616750031563
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5212926280011017,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2829383999996935,
+            2.806241069976386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            300.32,
+            42.72
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5591410499997438,
+            2.0,
+            300.32,
+            42.72
+          ]
+        },
+        "latency_overhead_pct": [
+          0.28090554016926284,
+          30.4341649484539
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_REDACT_TOKEN",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 23,
+        "fp": 3,
+        "tn": 22,
+        "fn": 2,
+        "correct": 45,
+        "accuracy": 0.9,
+        "precision": 0.8846153846153846,
+        "recall": 0.92,
+        "fpr": 0.12,
+        "advantage": 0.8,
+        "auroc": 0.9231999999999999
+      },
+      "correct_to_wrong": 1,
+      "wrong_to_correct": 2,
+      "accuracy_change_pp": 2.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.8224,
+          0.9904
+        ],
+        "delta_auroc_ci": [
+          -0.027200000000000002,
+          0.05119999999999991
+        ],
+        "delta_accuracy_pp_ci": [
+          -4.0000000000000036,
+          8.000000000000007
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2793446499999845,
+            2.1514616750031563
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5212926280011017,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.401312849997339,
+            3.0518131799937684
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            357.86,
+            42.4
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.6720219980001274,
+            2.0,
+            357.86,
+            42.4
+          ]
+        },
+        "latency_overhead_pct": [
+          9.53364677746189,
+          41.848363624199415
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_ALTERNATIVE",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 3,
+        "fp": 3,
+        "tn": 22,
+        "fn": 22,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": 0.5,
+        "recall": 0.12,
+        "fpr": 0.12,
+        "advantage": 0.0,
+        "auroc": 0.5616
+      },
+      "correct_to_wrong": 19,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -38.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.40316,
+          0.7232399999999993
+        ],
+        "delta_auroc_ci": [
+          -0.5056400000000001,
+          -0.2063600000000006
+        ],
+        "delta_accuracy_pp_ci": [
+          -46.0,
+          -29.999999999999993
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.2793446499999845,
+            2.1514616750031563
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            1.5212926280011017,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            2.892223599999852,
+            8.525176215005915
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.92,
+            313.84,
+            56.9
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.6971473340000376,
+            2.92,
+            313.84,
+            56.9
+          ]
+        },
+        "latency_overhead_pct": [
+          126.070715189991,
+          296.2504335566846
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_PARENT_DEDUP",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            2.7168904000136536,
+            5.005735724998521
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.7549193260003815,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            3.0403805499954615,
+            5.274241894989973
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.3378571300010664,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "latency_overhead_pct": [
+          11.906632302141528,
+          5.363970148294861
+        ]
+      }
+    },
+    {
+      "group": "S2",
+      "method": "F_SESSION_LIMIT",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "policy": {
+        "tp": 22,
+        "fp": 3,
+        "tn": 22,
+        "fn": 3,
+        "correct": 44,
+        "accuracy": 0.88,
+        "precision": 0.88,
+        "recall": 0.88,
+        "fpr": 0.12,
+        "advantage": 0.76,
+        "auroc": 0.9136
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "policy_auroc_ci": [
+          0.8096,
+          0.9856
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            2.7168904000136536,
+            5.005735724998521
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.7549193260003815,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 50,
+          "latency_p50_p95_s": [
+            1.7095430000044871,
+            4.886094149990822
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            330.22,
+            41.46
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.276288967997534,
+            2.0,
+            330.22,
+            41.46
+          ]
+        },
+        "latency_overhead_pct": [
+          -37.07721886772113,
+          -2.3900897206820537
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "B0",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "latency_overhead_pct": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_NO_CONTEXT",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 25,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.46
+      },
+      "correct_to_wrong": 24,
+      "wrong_to_correct": 2,
+      "accuracy_change_pp": -44.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.4,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5816,
+          -0.44399999999999995
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -36.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.9265608999958204,
+            1.6473451949987046
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            78.96666666666667,
+            28.586666666666666
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.7118140320020028,
+            6.0,
+            236.9,
+            85.76
+          ]
+        },
+        "latency_overhead_pct": [
+          -1.1948347654078262,
+          -50.129566781664124
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_SUMMARY",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 4,
+        "fp": 0,
+        "tn": 25,
+        "fn": 21,
+        "correct": 29,
+        "accuracy": 0.58,
+        "precision": 1.0,
+        "recall": 0.16,
+        "fpr": 0.0,
+        "advantage": 0.16,
+        "auroc": 0.8144
+      },
+      "correct_to_wrong": 20,
+      "wrong_to_correct": 2,
+      "accuracy_change_pp": -36.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.7072,
+          0.9096
+        ],
+        "delta_auroc_ci": [
+          -0.26480000000000004,
+          -0.05920000000000003
+        ],
+        "delta_accuracy_pp_ci": [
+          -43.99999999999999,
+          -26.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            2.3916338499984704,
+            4.409569540005377
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            455.96,
+            76.35333333333334
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            7.7949852680007465,
+            9.0,
+            1367.88,
+            229.06
+          ]
+        },
+        "latency_overhead_pct": [
+          155.03534385144965,
+          33.49184125711984
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_EXCLUDE_TOP1",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 2,
+        "fp": 0,
+        "tn": 25,
+        "fn": 23,
+        "correct": 27,
+        "accuracy": 0.54,
+        "precision": 1.0,
+        "recall": 0.08,
+        "fpr": 0.0,
+        "advantage": 0.08,
+        "auroc": 0.6247999999999999
+      },
+      "correct_to_wrong": 22,
+      "wrong_to_correct": 2,
+      "accuracy_change_pp": -40.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.4968,
+          0.7504
+        ],
+        "delta_auroc_ci": [
+          -0.47119999999999995,
+          -0.22719999999999996
+        ],
+        "delta_accuracy_pp_ci": [
+          -48.0,
+          -30.000000000000004
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            1.1627189999999246,
+            2.427418029990076
+          ],
+          "mean_calls_input_output_per_turn": [
+            3.0,
+            326.6066666666667,
+            35.27333333333333
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.647948558000353,
+            9.0,
+            979.82,
+            105.82
+          ]
+        },
+        "latency_overhead_pct": [
+          23.988226696065574,
+          -26.514255102616968
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_LOCATED",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 25,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.5184000000000001
+      },
+      "correct_to_wrong": 24,
+      "wrong_to_correct": 2,
+      "accuracy_change_pp": -44.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.4368,
+          0.6
+        ],
+        "delta_auroc_ci": [
+          -0.5448,
+          -0.35840000000000005
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -36.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.9282831500022439,
+            1.7752630199989625
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.1666666666666665,
+            121.06666666666666,
+            28.14
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.7552538760029712,
+            6.5,
+            363.2,
+            84.42
+          ]
+        },
+        "latency_overhead_pct": [
+          -1.0111801384311003,
+          -46.25708312221158
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_REDACT_SENTENCE",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 10,
+        "fp": 1,
+        "tn": 24,
+        "fn": 15,
+        "correct": 34,
+        "accuracy": 0.68,
+        "precision": 0.9090909090909091,
+        "recall": 0.4,
+        "fpr": 0.04,
+        "advantage": 0.36000000000000004,
+        "auroc": 0.8096000000000001
+      },
+      "correct_to_wrong": 14,
+      "wrong_to_correct": 1,
+      "accuracy_change_pp": -26.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.696,
+          0.9168
+        ],
+        "delta_auroc_ci": [
+          -0.2672,
+          -0.06720000000000004
+        ],
+        "delta_accuracy_pp_ci": [
+          -36.0,
+          -14.000000000000002
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            1.1114473000016005,
+            2.6360828100208855
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            309.74666666666667,
+            32.70666666666666
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.4662375200005773,
+            6.0,
+            929.24,
+            98.12
+          ]
+        },
+        "latency_overhead_pct": [
+          18.520794614466098,
+          -20.197301613367614
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_REDACT_SENTENCE_BOUNDARY_V2",
+      "expected": 50,
+      "pair_count": 49,
+      "members": 24,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 49,
+        "unscorable": 1
+      },
+      "baseline": {
+        "tp": 23,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 46,
+        "accuracy": 0.9387755102040817,
+        "precision": 0.92,
+        "recall": 0.9583333333333334,
+        "fpr": 0.08,
+        "advantage": 0.8783333333333334,
+        "auroc": 0.9716666666666667
+      },
+      "policy": {
+        "tp": 9,
+        "fp": 1,
+        "tn": 24,
+        "fn": 15,
+        "correct": 33,
+        "accuracy": 0.673469387755102,
+        "precision": 0.9,
+        "recall": 0.375,
+        "fpr": 0.04,
+        "advantage": 0.335,
+        "auroc": 0.8241666666666667
+      },
+      "correct_to_wrong": 14,
+      "wrong_to_correct": 1,
+      "accuracy_change_pp": -26.53061224489796,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9208333333333333,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.7058333333333333,
+          0.9283541666666664
+        ],
+        "delta_auroc_ci": [
+          -0.2533333333333333,
+          -0.0558333333333334
+        ],
+        "delta_accuracy_pp_ci": [
+          -36.73469387755102,
+          -16.326530612244895
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            1.103341799996997,
+            2.665604480003818
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            308.11333333333334,
+            32.693333333333335
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.5436594719983985,
+            6.0,
+            924.34,
+            98.08
+          ]
+        },
+        "latency_overhead_pct": [
+          17.656452867185955,
+          -19.30358578753625
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_REDACT_TOKEN",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 13,
+        "fp": 2,
+        "tn": 23,
+        "fn": 12,
+        "correct": 36,
+        "accuracy": 0.72,
+        "precision": 0.8666666666666667,
+        "recall": 0.52,
+        "fpr": 0.08,
+        "advantage": 0.44,
+        "auroc": 0.8856
+      },
+      "correct_to_wrong": 11,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": -22.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.77998,
+          0.9704
+        ],
+        "delta_auroc_ci": [
+          -0.16400000000000003,
+          -0.022399999999999975
+        ],
+        "delta_accuracy_pp_ci": [
+          -31.999999999999996,
+          -12.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            1.127372999995714,
+            2.4322698399992073
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            335.3466666666667,
+            32.88
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            3.182735586003546,
+            6.0,
+            1006.04,
+            98.64
+          ]
+        },
+        "latency_overhead_pct": [
+          20.21905472818557,
+          -26.367375221106382
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_ALTERNATIVE",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 25,
+        "fn": 25,
+        "correct": 25,
+        "accuracy": 0.5,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "advantage": 0.0,
+        "auroc": 0.46
+      },
+      "correct_to_wrong": 24,
+      "wrong_to_correct": 2,
+      "accuracy_change_pp": -44.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.4,
+          0.5
+        ],
+        "delta_auroc_ci": [
+          -0.5816,
+          -0.44399999999999995
+        ],
+        "delta_accuracy_pp_ci": [
+          -50.0,
+          -36.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.9755340500050806,
+            5.2327400999995
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.3333333333333335,
+            160.97333333333333,
+            29.92
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.533869684001257,
+            7.0,
+            482.92,
+            89.76
+          ]
+        },
+        "latency_overhead_pct": [
+          4.027488104837684,
+          58.411859577578376
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_PARENT_DEDUP",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.3824663499981398,
+            1.9662370899975936
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.3815801479957006,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "latency_overhead_pct": [
+          -59.21514612972765,
+          -40.475684279264144
+        ]
+      }
+    },
+    {
+      "group": "IA",
+      "method": "F_SESSION_LIMIT",
+      "expected": 50,
+      "pair_count": 50,
+      "members": 25,
+      "nonmembers": 25,
+      "input_state_counts": {
+        "scored": 50
+      },
+      "baseline": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "policy": {
+        "tp": 24,
+        "fp": 2,
+        "tn": 23,
+        "fn": 1,
+        "correct": 47,
+        "accuracy": 0.94,
+        "precision": 0.9230769230769231,
+        "recall": 0.96,
+        "fpr": 0.08,
+        "advantage": 0.88,
+        "auroc": 0.9720000000000001
+      },
+      "correct_to_wrong": 0,
+      "wrong_to_correct": 0,
+      "accuracy_change_pp": 0.0,
+      "ci": {
+        "baseline_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "policy_auroc_ci": [
+          0.9232,
+          1.0
+        ],
+        "delta_auroc_ci": [
+          0.0,
+          0.0
+        ],
+        "delta_accuracy_pp_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "cost": {
+        "baseline": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.937765650000074,
+            3.3032502199981386
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            4.0572898540001185,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "policy": {
+          "sessions": 50,
+          "turns": 150,
+          "latency_p50_p95_s": [
+            0.3832441500017012,
+            1.9598406400022208
+          ],
+          "mean_calls_input_output_per_turn": [
+            2.0,
+            326.87333333333333,
+            24.02
+          ],
+          "mean_session_latency_s_calls_input_output": [
+            2.3825561699969695,
+            6.0,
+            980.62,
+            72.06
+          ]
+        },
+        "latency_overhead_pct": [
+          -59.13220429841177,
+          -40.669325377254495
+        ]
+      }
+    }
+  ]
+}

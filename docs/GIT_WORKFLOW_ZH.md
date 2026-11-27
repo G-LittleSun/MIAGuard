@@ -2,7 +2,9 @@
 
 2026-11-20。项目本地 Git 仓库位于 `D:/Project/MIAGuard/.git`，开发分支为 `main`，远程名称为 `origin`。[GitHub 仓库](https://github.com/G-LittleSun/MIAGuard)
 
-## 提交范围
+## 已有归档类别
+
+下表说明初次建库以来的归档分类。本次提交的范围见下一节。
 
 | 内容 | 管理方式 |
 |---|---|
@@ -17,6 +19,14 @@
 
 冻结 manifest 绑定文件的字节摘要。项目的 [.gitattributes](../.gitattributes) 为文件关闭自动换行转换，克隆和暂存时保留原有 LF/CRLF 字节，便于复核 SHA256。实验选样、评分头与运行身份继续通过[版本总表](CURRENT_VERSIONS_ZH.md)、[数据目录](DATA_CATALOG_ZH.md)和原始清单核对。
 
+## 2026-11-27 同步及本地归档
+
+本次同步覆盖访问控制实现、相关测试、审核调用脚本、当前交接、论文建议和可阅读的指标摘要。历史试跑、新增原始题单、逐条模型回答、自动化批处理、运行缓存和凭据保存在本地。本次用显式文件清单暂存，日常同步也按任务挑选文件。
+
+- 开发实验可从克隆后的[总表](../reports/defense_v1/T10/full_policy_ddev_20261125/SAME_QUESTIONS_ZH.md)和[配对指标 JSON](../reports/defense_v1/T10/full_policy_ddev_20261125/attack_backfill_20261125_01/paired_results.json)读取。逐题记录、运行日志及证据上下文在本地 `reports/defense_v1/T10/full_policy_ddev_20261125/` 和 `data/defense_v1_runs/`。
+- 校准题汇总可从[完成记录](../reports/defense_v1/T10/acal_old_revision_bulk_20261126/completion.json)和[合并导出清单](../reports/defense_v1/T10/acal_old_revision_bulk_20261126/all_accepted_export/manifest.json)读取。逐篇草稿、审核和合并题单正文在本地 `reports/defense_v1/T10/acal_old_revision_bulk_20261126/`。
+- 历史台账和版本表中的相对链接兼作本地档案索引。若克隆后目标缺失，按相对路径查本地归档及其 manifest。Git 版本只提供所同步的子集。
+
 ## 日常保存和同步
 
 从项目根目录执行。先查看本次修改和暂存内容，再提交。
@@ -25,7 +35,7 @@
 Set-Location D:\Project\MIAGuard
 git status
 git diff
-git add -A
+git add -- docs/PROJECT_STATUS_ZH.md
 git diff --cached --stat
 git commit -m "Describe the completed change"
 git push

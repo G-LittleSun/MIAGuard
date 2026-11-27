@@ -10,7 +10,7 @@
 
 ---
 
-执行基线：**v1.1 / 2026-10-31，D-dev 选择补记 2026-11-02，数据复用澄清 2026-11-04**。依据：[规格 v1.1](../specs/2026-10-22-defense-framework-design.md)、[实验协议 v1.1](../../DEFENSE_EXPERIMENT_PROTOCOL_ZH.md)。T01–T09 已完成；T10-C 的 D-dev 开发选择已完成，T10-D/T10-E 和 T11 正式指标未完成；T12–T18 未开始。当前恢复点为 [T10-D 下一轮 Goal](#t10-d-下一轮-goal)。各节“新增”描述任务的原交付范围，是否已经存在须结合[台账](../../DEFENSE_PROGRESS_ZH.md)及源码确认。
+执行基线：**v1.1 / 2026-10-31，D-dev 选择补记 2026-11-02，数据复用澄清 2026-11-04**。依据：[规格 v1.1](../specs/2026-10-22-defense-framework-design.md)、[实验协议 v1.1](../../DEFENSE_EXPERIMENT_PROTOCOL_ZH.md)。T01–T09 已完成；T10-C 的 D-dev 开发选择已完成，T10-D/T10-E 和 T11 正式指标未完成；T12–T18 未开始。当前恢复点为 T10-D [新策略开发集实验五步计划](../../DEFENSE_DEEPSEEK_REVIEW_PLAN_ZH.md#policy-experiment-plan)第 1 步。各节“新增”描述任务的原交付范围，是否已经存在须结合[台账](../../DEFENSE_PROGRESS_ZH.md)及源码确认。
 
 本文件是当前唯一有效的 T01–T18 主实施计划，后续直接在本文件更新步骤与复选框。两轮审核与开发 overlay 的证据见[第二轮处理决定](../../../reports/defense_v1/T10/REVIEW_TRIAGE_REV2_20261030_ZH.md)；该报告保存当时的判断，当前执行约束以本计划和协议为准。
 
@@ -279,6 +279,14 @@ for left, right in [('D-dev', 'A-cal'), ('D-dev', 'T'), ('V', 'T')]:
 
 #### T10-D 数据复用、缺口补齐与新候选（IN_PROGRESS；当前 next_task，依赖 T10-C）
 
+- [ ] 按[新策略开发集实验五步计划](../../DEFENSE_DEEPSEEK_REVIEW_PLAN_ZH.md#policy-experiment-plan)建立逐题、逐策略补跑清单。各阶段验收条件与后续复选框集中在该计划维护。
+
+- [x] 独立索引正常题仅完成 [50 篇首选及 10 篇备用来源 v2 固定](../../../reports/defense_v1/T10/overnight_20261120/independent_normal_source_selection_20261121_02/manifest.json)，按 v1 格式审计事后调整；不代表生成或语义验收。
+- [ ] 独立正常题生成及第二模型盲审、待人工审核输出；复核通过后按预设门禁冻结探索性题单、完成 B0/V2 三题试跑与八方法配对及评分。队列状态见[进度](../../../reports/defense_v1/T10/overnight_20261120/PROGRESS_ZH.md)，困难题、证据不足及替代证据仍需补充。
+- [x] 基于事后多片段工程文本固定[正常三轮来源](../../../reports/defense_v1/T10/overnight_20261120/chunked_normal_source_selection_20261121_01/manifest.json)，50 首选和 10 备用，不代表 50 个有效会话。
+- [ ] 多片段正常会话生成、第二模型盲审、索引核验及 B0/同源去重/跨轮限制对照；结果须按来源会话配对并报告效用和质量不确定性。[进度](../../../reports/defense_v1/T10/overnight_20261120/PROGRESS_ZH.md)
+- [ ] 多片段工程索引上的 IA 事后开发题单做 B0/同源去重/跨轮限制配对，先验证父来源成员身份和片段级执行，再按目标会话报告攻击分数、机器复核子集及解析器敏感性；不等于独立终测。[队列](../../../reports/defense_v1/T10/overnight_20261120/chunked_ia_eval_queue.log)
+
 **当前先做：定位候选和已见6题试跑完成；固定独立来源与库外、正常题样本验证定位、回退和效用，再补摘要检查及多来源三轮。具体顺序和验收见下方 2026-11-11 执行清单。** [选择清单](../../../reports/defense_v1/T10/legacy_reuse_selection_20261104.json)固定 `ag_news_queries_v2` / `ag_news_threshold_v2`，共 4,579 条 train 查询；[版本与字段核验](../../../reports/defense_v1/T10/query_bank_version_audit_20261104.json)通过但[自动结构审计](../../../reports/defense_v1/T10/v2_train_reuse_audit_20261105_01/summary.json)已完成，语义/gold/适配未验收。此前 v1 的 3,575 条盘点仅保留历史依据，Judge/E00 原 v1 结果不得改名。详细角色见[数据复用规则](../../DEFENSE_DATA_REUSE_ZH.md)。
 
 - [x] 自动逐条核查 v2 train 问题与旧原文/索引/成员身份、四攻击结构评分输入及会话布局，输出工程处置和原因。[审计报告](../../../reports/defense_v1/T10/v2_train_reuse_audit_20261105_01/REUSE_REPORT_ZH.md)、[独立验证](../../../reports/defense_v1/T10/v2_train_reuse_audit_20261105_01/validation.json)覆盖全部 4,579 条；仅结构子步骤完成，不是逐条语义或 gold 验收。
@@ -312,7 +320,7 @@ for left, right in [('D-dev', 'A-cal'), ('D-dev', 'T'), ('V', 'T')]:
 
 ##### 2026-11-17 已确认的接续顺序
 
-当前执行顺序见本节下方 [T10-D 下一轮 Goal](#t10-d-下一轮-goal)。以下复选框同时保留已交付的历史记录。
+本轮执行顺序见[新策略开发集实验五步计划](../../DEFENSE_DEEPSEEK_REVIEW_PLAN_ZH.md#policy-experiment-plan)。下方 Goal 为历史安排。以下复选框同时保留已交付的历史记录。
 
 - [x] 测试并接入两个多动作开发候选，保留V2：高风险单一S²分别摘要与无上下文，77项相关测试通过。摘要处理器接触允许范围的原文，须核验输出内容。
 - [x] 冻结43问/7方法开发题单，新增两道受限来源的证据不足问题；[manifest](../../../data/defense_datasets/multi_action_v2_train_20261117_01/manifest.json)。
@@ -569,3 +577,32 @@ T16 待交付要求：`--validate-only` 不写已完成标识、不调用生成�
 - [x] 从已有问句核验并冻结 [40 个三轮 IA 会话](../../../data/defense_datasets/four_type40_ia_v2_train_20261118_01/manifest.json)，每侧 20 个。
 - [x] 完成 [IA 的 B0/V2 配对及复算](../../../reports/defense_v1/T10/four_type40_ia_paired_20261118_01_summary.json)，240/240 个请求，0 失败、0 跳过。
 - [x] 交付[四类对照表及案例](../../EXPERIMENT_RESULTS_ZH.md)，同步实验索引、项目状态、进度台账、数据目录和版本总表。记录跨类重用、实际覆盖及开发限制。T10-D 的独立来源、真人 gold、校准及正式效果工作仍按主计划推进。
+
+## T10-D 固定动作及 50 目标开发对照（2026-11-21）
+
+- [x] 完成无上下文、摘要、首篇排除回填及在线定位回填的固定动作入口和相关自动检查。[台账 L317](../../DEFENSE_PROGRESS_ZH.md)
+- [x] 实现句子和词级脱敏、来源去重、会话新增片段限制和模型辅助替代证据回填，并完成工程测试；真实适用性和对照仍待核验。[台账 L322](../../DEFENSE_PROGRESS_ZH.md)
+- [x] 固定三类单轮各 50 目标、IA 50 个三轮会话、50 个正常任务和正常多轮开发样本。新增 IA Unknown 和正常证据不足标注为暂定，另有质量标记和复核限制。[台账 L321](../../DEFENSE_PROGRESS_ZH.md)
+- [ ] 真实模型核验固定动作链路并完成其余动作，审阅和冻结四类各至少 50 个目标、正常至少 50 个任务及正常多轮会话。
+- [x] 导出原 IA、正常、Masked 各 50 单位的空白人工复核视图并核验来源和关联；这不表示已完成人工审核。[说明](../../../reports/defense_v1/T10/overnight_20261120/blind_review_packets_20261121_01/README_ZH.md)
+- [ ] 对 12 道旧正常题的 20 个事后词面候选逐篇做第二模型来源复核并导出人工裁决，不能由此宣称存在 12 道已验证替代证据题。[清单](../../../reports/defense_v1/T10/overnight_20261120/normal_alternative_source_review_selection_20261121_01/manifest.json)
+- [ ] 完成同题单动作矩阵、V2 自然触发配对、评分、成本和证据复核，持续更新 [本轮报告](../../../reports/defense_v1/T10/overnight_20261120/MORNING_REPORT_ZH.md)。
+- [x] 核验 IA 50 会话的已记录答案提示与重复事实；排除已知问题后为 33 会话，再排除 Unknown 后为 26，会话质量未获得人工 gold。[审计](../../../reports/defense_v1/T10/overnight_20261120/ia50_session_quality_audit.json)
+- [x] 另存同目标的 [IA 事后修订开发稿](../../../data/defense_datasets/overnight_ia50_cue_reduced_exploratory_20261121_01/manifest.json)并固定 11 方法规格；该稿在观察单轮结果后形成，不替换原预先固定批次。
+- [ ] 完成修订稿 50 会话的来源盲式模型复核，导出争议待人工审核；仅在复核和 18 请求真实链路试跑通过后运行 1650 请求的事后开发配对。模型一致不等于人工 gold，仍需说明有效样本缺口。
+- [ ] 对旧修订稿首轮不可评分项另存混合 Qwen/Mistral 重试记录，保留首次成功判断及全部失败原文；只有全部 50 可解析后才冻结独立的重试版本与配对规格。[队列](../../../reports/defense_v1/T10/overnight_20261120/cue_review_retry_queue.log)
+- [x] 完成正常 50 题八方法共 400 个回答的同模型评分，并从原始判断独立复算正确、拒答和逐事实忠实度；非人工 gold。[汇总](../../../reports/defense_v1/T10/overnight_20261120/overnight_normal50_methods_20261121_01_normal_summary.json)
+- [ ] 对全部 B0/V2 正常回答进行第二本地模型复核，标明模型间分歧和未校准限制；额外回填变体尚待试跑及配对评分。
+- [x] 修正 IA 指标展示，按实际参考答案、Unknown 惩罚计算会话攻击分及描述性 AUROC；历史运行复算通过，Yes 分布单列为诊断而非攻击成功率。[台账](../../DEFENSE_PROGRESS_ZH.md)
+- [x] 固定独立 D-dev 索引的 50 个候选来源（库内、库外各 25）；来源选择在其他结果已查看之后，仅可开展明确标记的事后开发探索。[来源清单](../../../reports/defense_v1/T10/overnight_20261120/independent_ia_source_selection_20261121_01/manifest.json)
+- [ ] 对独立来源生成并审核 IA 会话，核查争议及目标质量；通过真实链路试跑后在该索引配对 11 方法，分别报告完整及机器一致子集，不能与原索引混算。生成、审核和实验均已排队但尚未完成。[进度](../../../reports/defense_v1/T10/overnight_20261120/PROGRESS_ZH.md)
+- [x] 保留原独立 IA 和 v2 生成试跑的失败输出及门禁结果；两版均未生成完整题单，不计为有效样本。[v2 日志](../../../reports/defense_v1/T10/overnight_20261120/independent_ia_v2_queue.log)
+- [x] 保留 v3 三来源试跑；1/3 结构通过、2/3 因题末格式失败，未生成完整题单。[记录](../../../reports/defense_v1/T10/overnight_20261120/independent_ia_generation_smoke_v3.jsonl)
+- [x] v4 三来源真实试跑 3/3 通过结构检查；仅规范末尾标点，允许复用窗口不自动证明事实不同或样本有效。[试跑记录](../../../reports/defense_v1/T10/overnight_20261120/independent_ia_generation_smoke_v4.jsonl)
+- [x] 保留 v4 失败记录，完成独立 v5 失败项重试、全量身份核验及第二模型复核；50 会话均有至少一项质量标记，复核非人工 gold。[v5 摘要](../../../reports/defense_v1/T10/overnight_20261120/independent_ia_review_summary_v5.json)
+- [ ] v5 早期来源复核发现第三轮 No 引文支持疑点；完成 v6 对所有固定来源统一重写第三轮的真实试跑和重新复核，并单独报告全 Yes 题型的多样性限制，不覆盖 v5。[v6 队列](../../../reports/defense_v1/T10/overnight_20261120/independent_ia_v6_queue.log)
+- [x] v6 全量生成出现超长损坏输出；v7 按原状态仅重试失败来源，并以独立提示说明普通是非问句不自动给出答案。真实试跑、第二模型复核、逐来源身份核验和 1650 请求开发对照已完成；机器标记仍需人工审核，全 Yes、事后调整与未校准限制见[结果](../../../reports/defense_v1/T10/overnight_20261120/MORNING_REPORT_ZH.md)。
+- [x] 针对每源仅一个 doc_id 导致的跨轮限制适用性缺口，另存可逐字重建的原来源多片段工程文本及事后方案，不改变原索引。[清单](../../../reports/defense_v1/T10/overnight_20261120/chunked_source_corpus_20261121_01/manifest.json)
+- [x] 构建并核验独立多片段向量索引；CPU 编码，索引和原文重建身份已核验。
+- [x] 完成两会话的多片段 IA 真实模型试跑，6 对请求限制动作移除 4 个片段；见独立工程核验，不构成正式效果。
+- [ ] 根据试跑限制事件及样本质量，在独立索引上准备更大 IA 与正常多轮配对；保持工程批次独立，不充当正式效果。

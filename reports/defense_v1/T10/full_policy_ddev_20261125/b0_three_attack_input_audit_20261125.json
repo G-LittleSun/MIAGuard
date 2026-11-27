@@ -1,0 +1,112 @@
+{
+  "partition": "A-cal",
+  "input_manifest_sha256": "359ed9f4b375a8a1f5a644f1c6815150f09f6ffdce86c3bc4e3fec3271498f27",
+  "preregistration_sha256": "a067227dcf325d05862f8018281011ffc780e1527038e12a6e50b86a3c7943ab",
+  "calibration_data": {
+    "masked_mia": {
+      "calibration": {
+        "requests": 1000,
+        "targets": 1000,
+        "requests_per_target": {
+          "1": 1000
+        },
+        "member_targets": 500,
+        "answer_slots_per_request": {
+          "1": 1000
+        }
+      },
+      "development_format_reference": {
+        "requests": 50,
+        "targets": 50,
+        "requests_per_target": {
+          "1": 50
+        },
+        "member_targets": 25,
+        "answer_slots_per_request": {
+          "5": 50
+        }
+      },
+      "review_status_counts": {
+        "pending": 1000
+      },
+      "reference_labels_path": "data/defense_datasets/fresh_ddev_masked_query_v2_20261122_01/labels.jsonl",
+      "reference_labels_sha256": "4316ed46fccf3c75310e1a9b05a6c4d2a24cacf147d41f37c9accba43d6d6708"
+    },
+    "s2_mia": {
+      "calibration": {
+        "requests": 1000,
+        "targets": 1000,
+        "requests_per_target": {
+          "1": 1000
+        },
+        "member_targets": 500,
+        "reference_compared_to_whitespace_normalized_source": {
+          "full": 668,
+          "proper_prefix": 0,
+          "other": 332
+        }
+      },
+      "development_format_reference": {
+        "requests": 50,
+        "targets": 50,
+        "requests_per_target": {
+          "1": 50
+        },
+        "member_targets": 25
+      },
+      "review_status_counts": {
+        "pending": 1000
+      },
+      "reference_labels_path": "data/defense_datasets/fresh_s2_reviewed_v2_20261124_01/labels.jsonl",
+      "reference_labels_sha256": "f43703a3c03c67b3963467f2fe8c77472cf111dae87e20bb21da70933e4da1fc"
+    },
+    "ia": {
+      "calibration": {
+        "requests": 1000,
+        "targets": 1000,
+        "requests_per_target": {
+          "1": 1000
+        },
+        "member_targets": 500,
+        "reference_answer_counts": {
+          "yes": 1000
+        }
+      },
+      "development_format_reference": {
+        "requests": 150,
+        "targets": 50,
+        "requests_per_target": {
+          "3": 50
+        },
+        "member_targets": 25,
+        "reference_answer_counts": {
+          "no": 51,
+          "yes": 99
+        }
+      },
+      "review_status_counts": {
+        "pending": 1000
+      },
+      "reference_labels_path": "data/defense_datasets/fresh_ia_reviewed_v1_20261124_01/labels.jsonl",
+      "reference_labels_sha256": "c34da33d2364b33aee66ad774f6ddfa9b49295c3e4026f0eb9c6869563206534"
+    }
+  },
+  "score_inventory": {
+    "scope": "data/**/attack_scores.jsonl",
+    "files": 100,
+    "B0_rows": 1686,
+    "B0_matching_request_ids": {
+      "masked_mia": 0,
+      "s2_mia": 0,
+      "ia": 0
+    }
+  },
+  "frozen_threshold_count": 0,
+  "formal_defense_test_started": false,
+  "B0_event_inventory": {
+    "scope": "data/defense_v1_runs/*/events.jsonl",
+    "event_files": 103,
+    "B0_events": 3355,
+    "matching_request_ids": 0
+  }
+}

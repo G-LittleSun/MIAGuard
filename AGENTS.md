@@ -1,5 +1,9 @@
 # MIAGuard 新会话入口
 
+最近交接以 [当前开发状态](docs/PROJECT_STATUS_ZH.md) 页首为准。50 题开发结果、A-cal 校准候选与历史 V2 结果各有对应的清单和用途。GitHub 与本地证据归档的范围见 [Git 同步说明](docs/GIT_WORKFLOW_ZH.md)。
+
+2026-11-23 用户指定：后续数据审核由 DeepSeek 执行，按 `docs/DEFENSE_DEEPSEEK_REVIEW_PLAN_ZH.md` 调用及记录；新策略以 B0 为基线。后续不要下载本地模型，确需本地 LLM 时优先使用已下载模型。模型审核如实标注审核者类型，原协议真人审核要求及结论范围按计划说明处理。
+
 开始开发前，依次阅读：
 
 1. `docs/PROJECT_STATUS_ZH.md`：当前已完成、未完成和下一步。

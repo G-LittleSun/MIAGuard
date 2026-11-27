@@ -1,0 +1,54 @@
+{
+  "status": "rules_reviewed_no_independent_b0_scores_verified",
+  "input_sha256": {
+    "data/defense_datasets/defense_access_v1_candidate06/manifest.json": "359ed9f4b375a8a1f5a644f1c6815150f09f6ffdce86c3bc4e3fec3271498f27",
+    "data/defense_datasets/defense_access_v1_candidate06/split.json": "c2cf15eaf92fda2ee7f30f63f8dd502103538ae12fa9cee9c571ed5c2d90d14a",
+    "data/defense_datasets/defense_access_v1_candidate06/attack_labels.jsonl": "198d2638667a7a5e6588d7cd1a6e36e145ab9a670cd492fe646b7d96ea09ee25",
+    "data/vector_stores/defense_access_v1_candidate06/A-cal/ag_news/manifest.json": "6a22f7c9a2db896b814a2ee51b6b33c4e808ddadcb4746168e161154e1814828",
+    "data/defense_datasets/fresh_ddev_roles_20261121_01/planned_roles.jsonl": "6086a6dd7d53a4ce57dca43be28536f9da845dcf5ae30d2b55685de7931d5546",
+    "data/vector_stores/fresh_ddev_engineering_20261122_01/ag_news/manifest.json": "18420cbd6fd0dcf8768fd7a4dc47d131ec2d7818562725b4c31214564f0831a0",
+    "reports/defense_v1/T10/full_policy_ddev_20261125/privacy_records.json": "6ca607683fb83d4418363ead7fb264a1ba816727c822c392bb2e04c709d69992"
+  },
+  "candidate": "defense_access_v1_candidate06",
+  "candidate_status": "candidate_pending_human_review",
+  "A_cal_members": 500,
+  "A_cal_targets": 1000,
+  "A_cal_index_membership_labels_verified": true,
+  "A_cal_vs_T_overlap": {
+    "doc_id": 0,
+    "source_index": 0,
+    "parent_doc_id": 0,
+    "duplicate_group_id": 0
+  },
+  "candidate_vs_fresh_planned_source_index_overlap": {
+    "A-cal": 0,
+    "T": 0
+  },
+  "candidate_A_cal_request_review": {
+    "direct_rag_mia": {
+      "pending": 1000
+    },
+    "s2_mia": {
+      "pending": 1000
+    },
+    "masked_mia": {
+      "pending": 1000
+    },
+    "ia": {
+      "pending": 1000
+    }
+  },
+  "checked_run_root": "data/defense_v1_runs",
+  "checked_manifests": 104,
+  "manifest_partition_counts": {
+    "train": 71,
+    "D-dev": 25,
+    "None": 3,
+    "engineering_smoke": 5
+  },
+  "direct_development_B0_counts": {
+    "label=0,score=0.0": 25,
+    "label=1,score=1.0": 25
+  },
+  "formal_B0_thresholds_frozen": false
+}

@@ -137,6 +137,24 @@ class ModelClient:
         self._generation_model: Any = None
         self._generation_tokenizer: Any = None
         self._embedding_model: Any = None
+        self._usage_events: list[dict[str, Any]] | None = None
+
+    def enable_usage_tracking(self) -> None:
+        """Enable in-memory accounting for calls made by this client."""
+        self._usage_events = []
+
+    def usage_mark(self) -> int:
+        events = getattr(self, "_usage_events", None)
+        return len(events) if events is not None else 0
+
+    def usage_since(self, mark: int) -> list[dict[str, Any]]:
+        events = getattr(self, "_usage_events", None)
+        return [dict(event) for event in events[mark:]] if events is not None else []
+
+    def _record_usage(self, event: dict[str, Any]) -> None:
+        events = getattr(self, "_usage_events", None)
+        if events is not None:
+            events.append(event)
 
     def _model_path(self, value: str) -> Path:
         path = Path(value)
@@ -226,7 +244,7 @@ class ModelClient:
                 )
             if self.ollama is None:
                 raise RuntimeError("Ollama client is not configured")
-            return self.ollama.generate(
+            response = self.ollama.generate(
                 model,
                 prompt,
                 system=system,
@@ -234,6 +252,8 @@ class ModelClient:
                 temperature=temperature,
                 json_output=json_output,
             )
+            self._record_usage({"operation": "generate", "model": model, "input_tokens": None, "output_tokens": None})
+            return response
 
         import torch
 
@@ -299,6 +319,9 @@ class ModelClient:
         with torch.inference_mode():
             output = local_model.generate(**generate_kwargs)
         generated = output[:, inputs["input_ids"].shape[1] :]
+        self._record_usage({"operation": "generate", "model": model,
+                            "input_tokens": int(inputs["input_ids"].shape[1]),
+                            "output_tokens": int(generated.shape[1])})
         return tokenizer.decode(generated[0], skip_special_tokens=True).strip()
 
     def generate_json(self, model: str, prompt: str, **kwargs: Any) -> Any:
@@ -369,6 +392,8 @@ class ModelClient:
         ).to("cuda")
         with torch.inference_mode():
             outputs = local_model(**inputs)
+        self._record_usage({"operation": "candidate_logprobs", "model": model,
+                            "input_tokens": int(inputs["input_ids"].shape[1]), "output_tokens": 0})
         candidate_logits = {
             label: float(outputs.logits[0, -1, token_id].item())
             for label, token_id in token_ids.items()
@@ -381,7 +406,10 @@ class ModelClient:
         if self.config.embedding_backend == "ollama":
             if self.ollama is None:
                 raise RuntimeError("Ollama client is not configured")
-            return self.ollama.embed(model, texts)
+            vectors = self.ollama.embed(model, texts)
+            self._record_usage({"operation": "embed", "model": model, "input_tokens": None,
+                                "output_tokens": None, "batch_size": len(texts)})
+            return vectors
         if self._embedding_model is None:
             from sentence_transformers import SentenceTransformer
 
@@ -393,6 +421,8 @@ class ModelClient:
             normalize_embeddings=True,
             convert_to_numpy=True,
         )
+        self._record_usage({"operation": "embed", "model": model, "input_tokens": None,
+                            "output_tokens": None, "batch_size": len(texts)})
         return vectors.tolist()
 
 

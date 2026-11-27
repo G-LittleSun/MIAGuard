@@ -73,6 +73,7 @@ class PreparedRAGRequest:
     decision: DefenseDecision
     decision_latency_ms: float
     action_execution: ActionExecution | None = None
+    retrieved_evidence: tuple[Evidence, ...] = ()
 
 
 def _mapping(value: Any, name: str) -> dict[str, Any]:
@@ -207,6 +208,8 @@ class GuardedRAG:
         action_selector: Callable[[DefenseDecision, tuple[Evidence, ...]], tuple[str, frozenset[str]]] | None = None,
         summarizer: Callable[[tuple[Evidence, ...]], str] | None = None,
         refill_failure_action: str = "no_context_answer",
+        prior_evidence: Callable[[str], tuple[Evidence, ...]] | None = None,
+        support_selector: Callable[[str, tuple[Evidence, ...]], frozenset[str]] | None = None,
     ) -> None:
         self.store = store
         self.detector = detector
@@ -214,6 +217,8 @@ class GuardedRAG:
         self.action_selector = action_selector
         self.summarizer = summarizer
         self.refill_failure_action = refill_failure_action
+        self.prior_evidence = prior_evidence
+        self.support_selector = support_selector
 
     def prepare(
         self,
@@ -274,6 +279,9 @@ class GuardedRAG:
             execution = execute_action(
                 chosen_action, candidates, frozenset(target_ids), retrieve, self.summarizer,
                 refill_failure_action=self.refill_failure_action,
+                query=query,
+                prior_evidence=self.prior_evidence(session_id) if self.prior_evidence is not None else (),
+                support_selector=self.support_selector,
             )
             assessment = dict(decision.two_stage_assessment or {})
             assessment["execution"] = {
@@ -314,6 +322,7 @@ class GuardedRAG:
             decision=decision,
             decision_latency_ms=latency_ms,
             action_execution=execution,
+            retrieved_evidence=tuple(evidence_from_hit(hit) for hit in hits),
         )
 
 

@@ -1,0 +1,17 @@
+{
+  "status": "model_reviewed_calibration_candidates",
+  "articles_accepted": 784,
+  "request_count": 4704,
+  "parent_manifest_sha256": "f51a6f86862b223a273079f73feb31178f177a119ae4b387ae221fd8861b942f",
+  "reviewer_type": "model",
+  "output_sha256": {
+    "requests.jsonl": "7fd195e6f2bfa5d157f3a754026997c64d7340f66e9b5c39bd568d8826e15129",
+    "labels.jsonl": "38bca9e6b63b4e88d610341389db2477b951f0c7cf3560126d261ef7eec30b24",
+    "lineage.jsonl": "e23557852346c37c923dc8eb3d89ba3dff8f821365c17e26b0eb81f4df172a08"
+  },
+  "limitations": [
+    "No B0 calibration or defense outcomes",
+    "Three fixed IA questions and Qwen-selected five masks",
+    "First 20 articles remain in separate frozen batch"
+  ]
+}

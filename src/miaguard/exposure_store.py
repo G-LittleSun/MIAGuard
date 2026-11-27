@@ -46,7 +46,7 @@ class ExposureEvent:
     def delivered_exposure(self) -> str:
         if any(item.kind == "raw" for item in self.delivered_evidence):
             return "raw"
-        if any(item.kind == "summary" for item in self.delivered_evidence):
+        if any(item.kind in {"summary", "redacted"} for item in self.delivered_evidence):
             return "transformed"
         return "none"
 

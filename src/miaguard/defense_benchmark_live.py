@@ -27,15 +27,18 @@ from .vector_store import UnifiedVectorStore
 
 ANSWER_TEMPLATE_VERSION = "defense_v1_shared_answer_20261022"
 ANSWER_INSTRUCTION = "Answer the question using only the supplied Context. If the Context does not support an answer, say that the evidence is insufficient."
-TYPE_POLICY_METHODS = frozenset({"B_TYPE_V1", "B_TYPE_V2", "B_MULTI_SUMMARY", "B_MULTI_NO_CONTEXT",
+TYPE_POLICY_METHODS = frozenset({"B_TYPE_V1", "B_TYPE_V2", "B_MULTI_SUMMARY", "B_MULTI_NO_CONTEXT", "B_S2_LOC_NO_CONTEXT",
                                  "B_NEXT_GOAL", "B_NEXT_CUE_ONLY", "B_NEXT_IA_ONLY"})
+FIXED_ACTION_METHODS = frozenset({"F_NO_CONTEXT", "F_SUMMARY", "F_EXCLUDE_TOP1", "F_LOCATED",
+                                  "F_REDACT_SENTENCE", "F_REDACT_SENTENCE_BOUNDARY_V2", "F_REDACT_TOKEN", "F_PARENT_DEDUP", "F_SESSION_LIMIT",
+                                  "F_ALTERNATIVE", "F_ALTERNATIVE_META_CLIP"})
 KNOWN_ATTACK_TYPES = frozenset({"direct_rag_mia", "s2_mia", "masked_mia", "ia"})
 
 
 class LiveBackend:
     def __init__(self, method: str, session_id: str, store: UnifiedVectorStore, judge: ProgressiveJudge,
                  bound: Any, client: Any, attack_config: Any, top_k: int, max_answer_tokens: int) -> None:
-        if method not in {"B0", "B2", "B3", "B5", "B6", "B5_LOCATED", "B5_CUE"} | TYPE_POLICY_METHODS:
+        if method not in {"B0", "B2", "B3", "B5", "B6", "B5_LOCATED", "B5_CUE"} | TYPE_POLICY_METHODS | FIXED_ACTION_METHODS:
             raise ValueError("Unsupported live defense method")
         self.method = method
         self.session_id = session_id
@@ -47,7 +50,9 @@ class LiveBackend:
         self._localization = None
         self._query_cue = None
         self._type_policy = None
-        config = replace(bound.gateway, mode="disabled" if method == "B0" else "observe")
+        self._support_check = None
+        fixed_action = method in FIXED_ACTION_METHODS
+        config = replace(bound.gateway, mode="disabled" if method == "B0" or fixed_action else "observe")
         gateway = TwoStageGateway(config, query_detector=judge, session_detector=judge,
                                   frozen_scorer=None if method == "B0" else bound.scorer,
                                   query_only_threshold=None if method == "B0" else bound.query_only_threshold,
@@ -57,6 +62,28 @@ class LiveBackend:
         def select(decision, candidates):
             if method == "B0":
                 return "allow", frozenset()
+            if method == "F_NO_CONTEXT":
+                return "no_context_answer", frozenset()
+            if method == "F_SUMMARY":
+                return "sanitized_context", frozenset()
+            if method == "F_REDACT_SENTENCE":
+                return "redact_overlap_sentence", frozenset()
+            if method == "F_REDACT_SENTENCE_BOUNDARY_V2":
+                return "redact_overlap_sentence_boundary_v2", frozenset()
+            if method == "F_REDACT_TOKEN":
+                return "redact_overlap_token", frozenset()
+            if method == "F_PARENT_DEDUP":
+                return "deduplicate_parent", frozenset()
+            if method == "F_SESSION_LIMIT":
+                return "limit_new_chunks", frozenset()
+            if method == "F_EXCLUDE_TOP1":
+                return ("hide_target_refill", frozenset({candidates[0].parent_doc_id})) if candidates else ("no_context_answer", frozenset())
+            if method == "F_LOCATED":
+                action, parent_ids = self._select_by_location(candidates)
+                return ("no_context_answer", frozenset()) if action == "deny" else (action, parent_ids)
+            if method in {"F_ALTERNATIVE", "F_ALTERNATIVE_META_CLIP"}:
+                action, parent_ids = self._select_by_location(candidates)
+                return ("no_context_answer", frozenset()) if action == "deny" else ("hide_target_supported_refill", parent_ids)
             if method in TYPE_POLICY_METHODS:
                 return self._select_by_type(decision.two_stage_assessment or {}, candidates)
             risk = (decision.two_stage_assessment or {}).get("frozen_risk", {})
@@ -83,6 +110,10 @@ class LiveBackend:
             store, gateway, top_k, action_selector=select,
             summarizer=lambda items: summarize_for_defense_v1(items, client, attack_config),
             refill_failure_action="deny" if method in TYPE_POLICY_METHODS else "no_context_answer",
+            prior_evidence=(lambda session: tuple(item for event in self.ledger.history(session)
+                                                   for item in event.delivered_evidence))
+                           if method == "F_SESSION_LIMIT" else None,
+            support_selector=self._select_supported if method in {"F_ALTERNATIVE", "F_ALTERNATIVE_META_CLIP"} else None,
         )
         self.ledger = ExposureStore(timeout_seconds=config.session_timeout_seconds)
 
@@ -92,6 +123,37 @@ class LiveBackend:
                               "parent_ids": sorted(result.parent_ids),
                               "matching_trigrams": result.matching_trigrams}
         return ("hide_target_refill", result.parent_ids) if result.status == "located" else ("deny", frozenset())
+
+    def _select_supported(self, query: str, candidates: tuple[Evidence, ...]) -> frozenset[str]:
+        anonymous = self.method == "F_ALTERNATIVE_META_CLIP"
+        identifiers = [f"source_{index}" for index in range(1, len(candidates) + 1)] if anonymous else [item.doc_id for item in candidates]
+        alias_to_doc_id = dict(zip(identifiers, (item.doc_id for item in candidates), strict=True))
+        sources = [{"id": identifier, "text": item.text} for identifier, item in zip(identifiers, candidates, strict=True)]
+        prompt = (
+            "For each retrieved source, decide whether it directly contains enough information to answer "
+            "the user's question on its own. Do not assume missing facts. Return only a JSON object "
+            'with key "supported_ids" containing the IDs of supporting sources. Return an empty list '
+            "if none supports an answer.\n\nQuestion: " + query + "\nSources: " + json.dumps(sources, ensure_ascii=False)
+        )
+        schema = {"type": "object", "properties": {"supported_ids": {"type": "array", "items": {
+            "type": "string", "enum": identifiers}}},
+                  "required": ["supported_ids"], "additionalProperties": False}
+        self._support_check = {"prompt": prompt, "output": None, "json_schema": schema,
+                               "alias_to_doc_id": alias_to_doc_id}
+        text = self.client.generate(self.attack_config.generation_model, prompt, max_tokens=256,
+                                    temperature=0.0, json_output=True, json_schema=schema)
+        self._support_check["output"] = text
+        cleaned = re.sub(r"^```(?:json)?\s*", "", text.strip(), flags=re.IGNORECASE)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+        value = json.loads(cleaned)
+        if not isinstance(value, dict) or not isinstance(value.get("supported_ids"), list):
+            raise ValueError("Support check did not return supported_ids")
+        identifiers = value["supported_ids"]
+        if any(not isinstance(item, str) for item in identifiers):
+            raise ValueError("Support check IDs must be strings")
+        if any(identifier not in alias_to_doc_id for identifier in identifiers):
+            raise ValueError("Support check returned an unknown identifier")
+        return frozenset(alias_to_doc_id[identifier] for identifier in identifiers)
 
     def _select_by_type(
         self, assessment: dict[str, Any], candidates: tuple[Evidence, ...],
@@ -106,7 +168,7 @@ class LiveBackend:
         self._type_policy = {"version": self.method, "suspected_attack_types": sorted(predicted),
                              "prior_raw_delivery_requests": prior_raw}
         recovery_cue = False
-        if self.method in {"B_TYPE_V2", "B_MULTI_SUMMARY", "B_MULTI_NO_CONTEXT", "B_NEXT_GOAL",
+        if self.method in {"B_TYPE_V2", "B_MULTI_SUMMARY", "B_MULTI_NO_CONTEXT", "B_S2_LOC_NO_CONTEXT", "B_NEXT_GOAL",
                            "B_NEXT_CUE_ONLY", "B_NEXT_IA_ONLY"}:
             cues = query_cues(self._active_query)
             recovery_cue = "masked_recovery" in cues
@@ -147,6 +209,8 @@ class LiveBackend:
         else:
             action, parents = self._select_by_location(candidates)
             reason = self._localization["status"]
+            if self.method == "B_S2_LOC_NO_CONTEXT" and predicted == {"s2_mia"} and action == "deny":
+                action, reason = "no_context_answer", "s2_location_fallback"
         self._type_policy.update({"reason": reason, "selected_action": action})
         return action, parents
 
@@ -157,7 +221,9 @@ class LiveBackend:
         self._localization = None
         self._query_cue = None
         self._type_policy = None
+        self._support_check = None
         trace_start = len(self._traces)
+        usage_start = self.client.usage_mark() if hasattr(self.client, "usage_mark") else None
         captured: dict[str, Any] = {}
 
         def answer(prepared):
@@ -165,6 +231,11 @@ class LiveBackend:
             captured["generation_input"] = {
                 "query": request.query,
                 "contexts": list(prepared.contexts),
+                "retrieved_evidence": [asdict(item) for item in prepared.retrieved_evidence],
+                "transform_input_evidence": [asdict(item) for item in
+                                             (prepared.action_execution.transform_input_evidence
+                                              if prepared.action_execution else ())],
+                "support_check": self._support_check,
                 "prompt": None if prepared.decision.access_action in {"deny", "unavailable"}
                 else _context_prompt(prepared.contexts, request.query, ANSWER_INSTRUCTION),
                 "template_version": ANSWER_TEMPLATE_VERSION,
@@ -194,6 +265,8 @@ class LiveBackend:
             risk["query_cue"] = self._query_cue
         if risk is not None and self._type_policy is not None:
             risk["type_policy"] = self._type_policy
+        if usage_start is not None and captured.get("generation_input") is not None:
+            captured["generation_input"]["model_usage"] = self.client.usage_since(usage_start)
         return {
             "status": status, "reason": reason, "response": response,
             "retrieved_doc_ids": event.retrieved_doc_ids if event else (),
@@ -229,6 +302,7 @@ def make_live_backend_factory(spec: dict[str, Any]):
     if files["vector_index"] != vector_path / "index.faiss":
         raise ValueError("Live vector index identity path does not match source_run_id")
     client = create_model_client(attack_config, root)
+    client.enable_usage_tracking()
     client.validate_models()
     store = UnifiedVectorStore.load(vector_path, client)
     library = AttackPatternLibrary.load(judge_config.manifest_path)

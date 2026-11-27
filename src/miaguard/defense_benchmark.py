@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -65,7 +66,7 @@ def _identity(spec_path: Path, spec: dict[str, Any], requests_path: Path, labels
     from .evidence_access import SUMMARY_TEMPLATE_VERSION
 
     project_root = Path(__file__).resolve().parents[2]
-    code_paths = [Path(__file__), Path(__file__).with_name("exposure_store.py"),
+    code_paths = [Path(__file__), Path(__file__).with_name("defense_contracts.py"), Path(__file__).with_name("exposure_store.py"),
                   Path(__file__).with_name("two_stage_gateway.py"), Path(__file__).with_name("defense.py"),
                   Path(__file__).with_name("vector_store.py"), Path(__file__).with_name("evidence_access.py"),
                   Path(__file__).with_name("defense_experiment.py"), Path(__file__).with_name("defense_benchmark_fake.py"),
@@ -73,6 +74,8 @@ def _identity(spec_path: Path, spec: dict[str, Any], requests_path: Path, labels
                   Path(__file__).with_name("query_cue.py"),
                   Path(__file__).with_name("progressive_judge.py"), Path(__file__).with_name("online_judge_adapter.py"),
                   Path(__file__).with_name("frozen_risk_scorer.py"), Path(__file__).with_name("model_client.py"),
+                  Path(__file__).with_name("metrics.py"), Path(__file__).with_name("direct_rag_mia.py"),
+                  Path(__file__).with_name("masked_mia.py"), Path(__file__).with_name("s2_mia.py"),
                   project_root / "scripts/run_defense_v1_benchmark.py"]
     files = {"spec": _sha(spec_path), "requests": _sha(requests_path), "labels": _sha(labels_path)}
     for path in code_paths:
@@ -94,7 +97,16 @@ def _score_attack(label: dict[str, Any], response: str, spec: dict[str, Any], sc
     if attack == "direct_rag_mia":
         return direct_membership_score(response), None
     if attack == "ia":
-        predicted = extract_yes_no_unknown(response)
+        parser = spec.get("ia_response_parser", "legacy_full_text_v1")
+        if parser == "legacy_full_text_v1":
+            predicted = extract_yes_no_unknown(response)
+        elif parser == "leading_label_v1":
+            match = re.match(r"^\s*(yes|no|unknown)\b", response, re.IGNORECASE)
+            if match is None:
+                return None, "ia_response_unparsed"
+            predicted = match.group(1).lower()
+        else:
+            raise ValueError("Invalid ia_response_parser")
         expected = str(label["ground_truth"]).lower()
         return (1.0 if predicted == expected else -float(spec.get("ia_unknown_penalty", .1)) if predicted == "unknown" else 0.0), None
     if attack == "s2_mia":
@@ -147,6 +159,8 @@ def run_benchmark(
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     if spec.get("schema_version") != 1 or not spec.get("methods") or len(set(spec["methods"])) != len(spec["methods"]):
         raise ValueError("Invalid benchmark spec or method list")
+    if spec.get("ia_response_parser", "legacy_full_text_v1") not in ("legacy_full_text_v1", "leading_label_v1"):
+        raise ValueError("Invalid ia_response_parser")
     if spec.get("backend") == "live" and backend_factory is None:
         required = {"attack_config", "judge_config", "gateway_config", "frozen_model", "query_only_threshold", "vector_index", "source_train_manifest", "split", "pattern_manifest"}
         if not required.issubset(spec.get("identity_files", {})):
@@ -285,13 +299,17 @@ def run_benchmark(
         attack_scores = []
         for (method, seed, doc_id, attack_type, membership), points in grouped_points.items():
             valid = [point["score"] for point in points if point["score"] is not None]
-            attack_scores.append({"method": method, "seed": seed, "doc_id": doc_id, "attack_type": attack_type,
+            score_row = {"method": method, "seed": seed, "doc_id": doc_id, "attack_type": attack_type,
                                   "membership_label": membership, "budget": len(points),
                                   "score": sum(valid) / len(valid) if len(valid) == len(points) else None,
                                   "reason": None if len(valid) == len(points) else "missing_query_score",
                                   "failed_query_count": sum(point["status"] == "failed" for point in points),
                                   "skipped_query_count": sum(point["status"] == "skipped" for point in points),
-                                  "request_ids": [point["request_id"] for point in points]})
+                                  "request_ids": [point["request_id"] for point in points]}
+            if attack_type == "ia" and spec.get("ia_response_parser") == "leading_label_v1":
+                score_row["query_score_reasons"] = [{"request_id": point["request_id"], "reason": point["reason"]}
+                                                    for point in points if point["score"] is None]
+            attack_scores.append(score_row)
         _write_jsonl(root / "attack_scores.jsonl", attack_scores)
         _write_jsonl(root / "benign_quality.jsonl", benign_quality)
         counts = Counter(row["status"] for row in events)
